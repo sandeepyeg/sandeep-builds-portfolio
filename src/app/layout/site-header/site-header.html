@@ -149,7 +149,7 @@
             [attr.aria-current]="activeSection() === item.fragment ? 'true' : null"
             (click)="onNavClick()"
           >
-            {{ item.label }}
+            <span>{{ item.label }}</span>
           </a>
         </li>
       }
@@ -161,7 +161,10 @@
           rel="noopener noreferrer"
           (click)="onNavClick()"
         >
-          GitHub
+          <span>GitHub</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17 17 7M9 7h8v8" />
+          </svg>
         </a>
       </li>
       <li>
@@ -172,13 +175,19 @@
           rel="noopener noreferrer"
           (click)="onNavClick()"
         >
-          Portfolio Source
+          <span>Portfolio Source</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17 17 7M9 7h8v8" />
+          </svg>
         </a>
       </li>
       @if (hasResume) {
         <li>
           <a [href]="profile.resumePath" download class="mobile-menu__link" (click)="onNavClick()">
-            Download Resume
+            <span>Download Resume</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v13M5 14l7 7 7-7" />
+            </svg>
           </a>
         </li>
       }
