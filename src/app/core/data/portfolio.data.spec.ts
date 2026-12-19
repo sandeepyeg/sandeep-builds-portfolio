@@ -1,5 +1,11 @@
 import { describe, it, expect } from 'vitest';
-import { PROJECTS, PERSONAL_PROJECTS, HAS_RESUME_PDF, CONTACT_LINKS } from './portfolio.data';
+import {
+  EXPERIENCE,
+  PROJECTS,
+  PERSONAL_PROJECTS,
+  HAS_RESUME_PDF,
+  CONTACT_LINKS,
+} from './portfolio.data';
 import { PortfolioProject } from '../models/portfolio.models';
 
 describe('Portfolio Data', () => {
@@ -56,7 +62,7 @@ describe('Portfolio Data', () => {
     it('has an email link', () => {
       const email = CONTACT_LINKS.find((l) => l.kind === 'email');
       expect(email).toBeDefined();
-      expect(email!.href).toBe('mailto:johalsandeep64@gmail.com');
+      expect(email!.href).toBe('mailto:johalsandeepg@gmail.com');
     });
 
     it('has a LinkedIn link', () => {
@@ -69,6 +75,16 @@ describe('Portfolio Data', () => {
       const github = CONTACT_LINKS.find((l) => l.kind === 'github');
       expect(github).toBeDefined();
       expect(github!.href).toContain('github.com');
+    });
+  });
+
+  describe('EXPERIENCE', () => {
+    it('lists Alberta Motor Association (AMA) as the single current role', () => {
+      const currentRoles = EXPERIENCE.filter((entry) => entry.current);
+      expect(currentRoles).toHaveLength(1);
+      expect(EXPERIENCE[0].company).toBe('Alberta Motor Association (AMA)');
+      expect(EXPERIENCE[0].role).toBe('Software Developer II');
+      expect(EXPERIENCE[0].current).toBe(true);
     });
   });
 

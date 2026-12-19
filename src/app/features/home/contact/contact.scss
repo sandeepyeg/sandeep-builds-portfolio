@@ -1,6 +1,6 @@
 .contact {
-  background: transparent;
-  color: inherit;
+  background: var(--bg);
+  color: var(--fg);
 }
 
 .contact__inner {
@@ -32,6 +32,13 @@
   flex-wrap: wrap;
   gap: var(--space-sm);
   margin-top: var(--space-sm);
+}
+
+.contact__status {
+  min-block-size: 3em;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  color: var(--fg-muted);
 }
 
 .contact__visual {

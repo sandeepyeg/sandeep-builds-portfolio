@@ -83,12 +83,12 @@ export class Hero {
           '<',
         );
 
-        // 2. Fade in eyebrow, headline, supporting text, actions, availability
-        tl.from('.hero__eyebrow', { opacity: 0, y: 15, duration: 0.8 }, '-=0.8');
-        tl.from('.hero__headline', { opacity: 0, y: 20, duration: 0.8 }, '-=0.7');
-        tl.from('.hero__supporting', { opacity: 0, y: 20, duration: 0.8 }, '-=0.6');
-        tl.from('.hero__actions > *', { opacity: 0, y: 20, duration: 0.8, stagger: 0.1 }, '-=0.5');
-        tl.from('.hero__availability', { opacity: 0, y: 15, duration: 0.8 }, '-=0.4');
+        // 2. Animate the position of the hero copy and actions
+        tl.from('.hero__eyebrow', { y: 15, duration: 0.8 }, '-=0.8');
+        tl.from('.hero__headline', { y: 20, duration: 0.8 }, '-=0.7');
+        tl.from('.hero__supporting', { y: 20, duration: 0.8 }, '-=0.6');
+        tl.from('.hero__actions > *', { y: 20, duration: 0.8, stagger: 0.1 }, '-=0.5');
+        tl.from('.hero__availability', { y: 15, duration: 0.8 }, '-=0.4');
 
         // 3. Reveal image visual
         tl.from(

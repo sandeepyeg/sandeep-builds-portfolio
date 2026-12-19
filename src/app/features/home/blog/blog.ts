@@ -138,9 +138,12 @@ import { ScrollService } from '../../../core/services/scroll.service';
 export class Blog {
   protected readonly heading = BLOG_HEADING;
   protected readonly intro = BLOG_INTRO;
-  protected readonly topics = BLOG_TOPICS;
+  protected readonly topics = BLOG_TOPICS.map((topic, index) => ({
+    ...topic,
+    number: String(index + 1).padStart(2, '0'),
+  }));
   protected readonly activeSlug = signal<string | null>(null);
-  protected readonly activeTopic = computed<BlogTopic | null>(() => {
+  protected readonly activeTopic = computed(() => {
     const slug = this.activeSlug();
     return this.topics.find((topic) => topic.slug === slug) ?? null;
   });

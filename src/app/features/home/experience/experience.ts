@@ -29,7 +29,7 @@ gsap.registerPlugin(ScrollTrigger);
                 <div class="timeline__line-progress"></div>
               </div>
               <ol role="list" class="timeline">
-                @for (job of experience; track job.role) {
+                @for (job of experience; track job.period + job.company + job.role) {
                   <li class="timeline__item" [class.timeline__item--current]="job.current">
                     <div class="timeline__marker" aria-hidden="true">
                       <span class="timeline__dot"></span>

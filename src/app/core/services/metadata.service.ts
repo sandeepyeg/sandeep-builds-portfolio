@@ -52,9 +52,9 @@ export class MetadataService {
 
   setDefaultMetadata(): void {
     this.setMetadata({
-      title: 'Sandeep Johal | Full-Stack, Cloud and AI Developer',
+      title: 'Sandeep Johal | Full-Stack, Cloud and AI Engineer',
       description:
-        'Edmonton-based full-stack developer building enterprise applications, cloud integrations and AI systems with .NET, Angular, Azure and AWS.',
+        'Edmonton-based software engineer building secure enterprise applications, cloud integrations and supervised AI workflows.',
       path: '/',
     });
   }
@@ -92,7 +92,8 @@ export class MetadataService {
       '@context': 'https://schema.org',
       '@type': 'Person',
       name: SITE_PROFILE.name,
-      jobTitle: 'Software Developer',
+      jobTitle: 'Software Developer II',
+      email: SITE_PROFILE.email,
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Edmonton',
@@ -112,7 +113,9 @@ export class MetadataService {
         'CI/CD',
         'REST APIs',
         'Event-Driven Architecture',
-        'AI Agents',
+        'Agent Orchestration',
+        'AI Harness Engineering',
+        'Human-in-the-Loop Review',
         'Retrieval-Augmented Generation',
       ],
     };

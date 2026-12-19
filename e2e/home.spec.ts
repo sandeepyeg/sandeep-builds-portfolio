@@ -15,7 +15,16 @@ test('main heading is visible', async ({ page }) => {
 
 test('navigation links reach correct sections', async ({ page }) => {
   await page.goto('/');
-  await page.locator('a', { hasText: 'Work' }).first().click();
+  const menuButton = page.locator('.site-header__menu-btn');
+  if (await menuButton.isVisible()) {
+    await menuButton.click();
+    await page.locator('.mobile-menu').getByRole('link', { name: 'Work', exact: true }).click();
+  } else {
+    await page
+      .locator('.site-header__nav-list')
+      .getByRole('link', { name: 'Work', exact: true })
+      .click();
+  }
   await expect(page.locator('#work')).toBeInViewport();
 });
 
@@ -39,7 +48,7 @@ test('enterprise payments case study route works', async ({ page }) => {
 
 test('email link uses correct address', async ({ page }) => {
   await page.goto('/');
-  const emailLink = page.locator('a[href="mailto:johalsandeep64@gmail.com"]').first();
+  const emailLink = page.locator('a[href="mailto:johalsandeepg@gmail.com"]').first();
   await expect(emailLink).toBeAttached();
 });
 
@@ -83,23 +92,34 @@ test('YEG Neighbourhood Lens is featured first with demo and source actions', as
   );
 });
 
-test('no unfinished projects have fake repository links', async ({ page }) => {
+test('private project cards omit source links', async ({ page }) => {
   await page.goto('/');
-  const labSection = page.locator('#lab');
-  await labSection.scrollIntoViewIfNeeded();
-
-  const cards = labSection.locator('.project-card');
-  const count = await cards.count();
-  for (let i = 0; i < count; i++) {
-    const card = cards.nth(i);
-    const statusBadge = card.locator('app-status-badge');
-    const statusText = await statusBadge.textContent();
-
-    if (statusText?.includes('In Development') || statusText?.includes('Planned')) {
-      const ghLink = card.locator('a[href*="github.com"]');
-      await expect(ghLink).toHaveCount(0);
-    }
+  for (const title of ['CaseWing', 'Express Appraisals AI', 'CorePlatform']) {
+    const card = page
+      .locator('#projects .pp-card')
+      .filter({ has: page.getByText(title, { exact: true }) });
+    await expect(card).toHaveCount(1);
+    await expect(card.getByRole('link', { name: 'Source Code' })).toHaveCount(0);
   }
+});
+
+test('Copy Email confirms success without shifting the page, then clears the message', async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/');
+  const button = page.getByRole('button', { name: 'Copy Email' });
+  const status = page.locator('#contact [role="status"]');
+  const initialHeight = await status.evaluate((element) => element.offsetHeight);
+  await button.click();
+  await expect(status).toHaveText('Email address copied.');
+  expect(await status.evaluate((element) => element.offsetHeight)).toBe(initialHeight);
+  await expect
+    .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+    .toBe('johalsandeepg@gmail.com');
+  await expect(status).toBeEmpty({ timeout: 6500 });
+  expect(await status.evaluate((element) => element.offsetHeight)).toBe(initialHeight);
 });
 
 test('keyboard navigation reaches primary actions', async ({ page }) => {
@@ -118,4 +138,58 @@ test('no horizontal overflow on mobile', async ({ page }) => {
   const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
   const clientWidth = await page.evaluate(() => document.documentElement.clientWidth);
   expect(scrollWidth).toBeLessThanOrEqual(clientWidth + 1);
+});
+
+test('project case studies have readable architecture and a complete workflow', async ({
+  page,
+}) => {
+  test.setTimeout(60000);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const cards = page.locator('#projects .pp-card');
+  await expect(cards).toHaveCount(12);
+  for (const card of await cards.all()) {
+    const title = await card.getByRole('heading').innerText();
+    const open = card.getByRole('button', { name: 'View Details' });
+    await open.click();
+    const reader = page.getByRole('dialog', { name: title, exact: true });
+    await expect(reader.getByRole('heading', { name: 'System architecture' })).toBeVisible();
+    expect(
+      await reader.getByRole('list', { name: 'Workflow steps' }).locator('li').count(),
+    ).toBeGreaterThan(3);
+    await reader.getByRole('region', { name: 'Project case study' }).focus();
+    await page.keyboard.press('PageDown');
+    await expect
+      .poll(() => reader.getByRole('region').evaluate((element) => element.scrollTop))
+      .toBeGreaterThan(0);
+    await page.keyboard.press('Escape');
+    await expect(reader).toHaveCount(0);
+  }
+});
+
+test('blog articles are numbered in display order and open with their full text', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(page.locator('#blog .blog-card__number')).toHaveText(
+    Array.from({ length: 12 }, (_, index) => String(index + 1).padStart(2, '0')),
+  );
+  const titles = [
+    'Designing Tenant-Safe RAG with Verifiable Citations',
+    'Evaluating Coding Agents with Replayable Scenarios',
+    'Keeping Civic Dashboards Useful When Data Feeds Fail',
+  ];
+  for (const title of titles) {
+    const card = page
+      .locator('.blog-card')
+      .filter({ has: page.getByRole('heading', { name: title }) });
+    const number = await card.locator('.blog-card__number').innerText();
+    await card.getByRole('button', { name: 'View Details' }).click();
+    const reader = page.getByRole('dialog', { name: title });
+    await expect(reader.locator('.blog-modal__content p')).toHaveCount(5);
+    await expect(reader.locator('.blog-modal__footer p')).toContainText(number + ' ·');
+    await page.keyboard.press('Escape');
+    await expect(reader).toHaveCount(0);
+  }
 });

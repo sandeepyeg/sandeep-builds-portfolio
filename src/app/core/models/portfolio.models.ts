@@ -57,7 +57,6 @@ export interface FreelanceProject {
 
 export interface BlogTopic {
   readonly slug: string;
-  readonly number: string;
   readonly title: string;
   readonly category: string;
   readonly summary: string;

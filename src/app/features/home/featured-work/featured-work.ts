@@ -41,7 +41,7 @@ export class FeaturedWork {
   protected readonly stepDescriptions = [
     'Client initiates the workflow by sending a secure HTTPS POST payload.',
     'Ingestion REST API processes, validates schema, and authorizes the client.',
-    'Message is enqueued on high-throughput Azure Service Bus for decoupling.',
+    'Work is enqueued in Amazon SQS so downstream processing can run independently.',
     'Asynchronous Background Worker consumes the queue and processes transactions.',
     'Payments platform executes payment settlements and routes to core banking engines.',
     'Client receives automated callback/webhook payload indicating final completion.',
@@ -134,9 +134,8 @@ export class FeaturedWork {
           cards.forEach((card) => {
             gsap.fromTo(
               card,
-              { opacity: 0.35, y: 15 },
+              { y: 15 },
               {
-                opacity: 1,
                 y: 0,
                 duration: 0.6,
                 ease: 'power2.out',

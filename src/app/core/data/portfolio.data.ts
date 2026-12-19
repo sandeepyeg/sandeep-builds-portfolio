@@ -17,16 +17,14 @@ export const SITE_PROFILE: SiteProfile = {
   monogram: 'SJ',
   location: 'Edmonton, Alberta, Canada',
   role: 'Software Developer II · Edmonton, Alberta',
-  get email() {
-    return atob('am9oYWxzYW5kZWVwNjRAZ21haWwuY29t');
-  },
+  email: 'johalsandeepg@gmail.com',
   linkedinUrl: 'https://linkedin.com/in/johalsandeep',
   linkedinHandle: 'linkedin.com/in/johalsandeep',
   githubUrl: 'https://github.com/sandeepyeg',
   githubHandle: 'github.com/sandeepyeg',
   sourceUrl: 'https://github.com/sandeepyeg/sandeep-builds-portfolio',
   domain: 'sandeepbuilds.com',
-  resumePath: '/documents/SANDEEP JOHAL RESUME.pdf',
+  resumePath: '/documents/SANDEEP JOHAL RESUME.pdf?v=20261219',
 };
 
 export const NAV_ITEMS: readonly NavItem[] = [
@@ -43,9 +41,9 @@ export const HERO = {
   nameLines: ['SANDEEP', 'JOHAL'],
   headline: 'Full-stack engineer building reliable cloud and AI systems.',
   supporting:
-    'I design, deploy and support enterprise applications using .NET, Angular, Azure, AWS and event-driven architecture.',
+    'I build enterprise applications and cloud integrations with .NET and Angular, and design AI workflows with explicit validation and human review.',
   statusLine: 'Software Developer II · Edmonton, Alberta',
-  availability: 'Focused on full-stack, cloud, and platform engineering solutions.',
+  availability: 'Secure APIs, event-driven systems, and supervised AI workflows.',
   primaryActions: [
     { label: 'View Selected Work', fragment: 'work' },
     { label: 'GitHub', href: SITE_PROFILE.githubUrl, external: true },
@@ -69,8 +67,8 @@ export const MARQUEE_TECH: readonly string[] = [
 export const INTRODUCTION = {
   heading: 'Engineering systems that remain reliable after deployment.',
   paragraphs: [
-    "I'm a full-stack developer with more than three years of combined professional and project experience, including over two years building enterprise software for public-sector clients. My work spans secure APIs, Angular applications, cloud integrations, background processing, automated testing, production troubleshooting and CI/CD delivery.",
-    'I enjoy turning complicated business workflows into maintainable software and using AI-assisted development responsibly to accelerate research, debugging, testing and documentation.',
+    "I'm a full-stack developer with more than three years of combined professional and project experience, including over two years building enterprise software across insurance, corporate, and public-sector domains. My work spans secure APIs, Angular applications, cloud integrations, background processing, automated testing, production troubleshooting and CI/CD delivery.",
+    'In independent projects, I apply the same production engineering practices to AI systems. I design workflows with explicit task dependencies, traceable decisions, and human review when automation is uncertain.',
   ] as const,
 } as const;
 
@@ -100,20 +98,28 @@ export const CAPABILITIES: readonly Capability[] = [
     id: 'ai',
     title: 'AI Engineering',
     description:
-      'LLM APIs, retrieval-augmented generation, embeddings, vector search, AI agents and AI-assisted software development.',
-    technologies: ['LLM APIs', 'RAG', 'Embeddings', 'Vector Search', 'AI Agents'],
+      'AI harness design, agent orchestration, structured task specifications, and human-in-the-loop review. My projects also explore retrieval and grounded answers.',
+    technologies: ['LLM APIs', 'Agent Orchestration', 'AI Harnesses', 'Human Review', 'RAG'],
   },
 ];
 
 export const EXPERIENCE: readonly ExperienceEntry[] = [
   {
     role: 'Software Developer II',
-    company: 'Catalis Technologies Canada Ltd',
-    period: 'August 2025 – Present',
+    company: 'Alberta Motor Association (AMA)',
+    period: 'October 2026 – Present',
     location: 'Edmonton, Alberta',
     current: true,
     description:
-      'Developing and supporting enterprise applications and integrations for public-sector clients using .NET, Angular, cloud services, APIs, asynchronous workflows, automated testing and CI/CD.',
+      'Develop and maintain insurance applications using .NET, Angular, TypeScript and Azure. Contribute to Guidewire integrations and use AI-assisted debugging and test preparation with code review and validation.',
+  },
+  {
+    role: 'Software Developer II',
+    company: 'Catalis Technologies Canada Ltd',
+    period: 'August 2025 – October 2026',
+    location: 'Edmonton, Alberta',
+    description:
+      'Engineered secure payment APIs, background workers and callback integrations for public-sector clients. Built asynchronous workflows using AWS SQS and EventBridge and contributed to production troubleshooting, CI/CD and automated testing.',
   },
   {
     role: 'Software Developer I',
@@ -127,11 +133,11 @@ export const EXPERIENCE: readonly ExperienceEntry[] = [
 
 export const EDUCATION: readonly EducationEntry[] = [
   {
-    qualification: 'Post-Graduate Diploma, Full Stack Web Development',
+    qualification: 'Professional Development Certificate, Full Stack Web Development',
     institution: 'MacEwan University',
   },
   {
-    qualification: 'Post-Graduate Diploma, Mobile Applications Development',
+    qualification: 'Ontario College Graduate Certificate, Mobile Applications Development',
     institution: 'Georgian College',
   },
   {
@@ -176,40 +182,6 @@ export const PROJECTS: readonly PortfolioProject[] = [
     ],
     route: '/work/enterprise-payments',
     professionalCaseStudy: true,
-  },
-  {
-    slug: 'ai-agent-orchestrator',
-    number: '02',
-    title: 'AI Agent Task Orchestrator',
-    label: 'Engineering Lab',
-    status: 'in-development',
-    summary:
-      'A distributed task-processing system exploring AI task decomposition, background workers, queues, retries, execution history and observable agent workflows.',
-    technologies: ['.NET', 'Angular', 'PostgreSQL', 'AWS SQS', 'Docker', 'Gemini or Groq API'],
-    capabilities: [
-      'Task decomposition',
-      'Background workers',
-      'Queues and retries',
-      'Execution history',
-      'Observable workflows',
-    ],
-  },
-  {
-    slug: 'rag-document-intelligence',
-    number: '03',
-    title: 'RAG Document Intelligence Platform',
-    label: 'Engineering Lab',
-    status: 'planned',
-    summary:
-      'A document intelligence application for ingestion, semantic retrieval, grounded answers and source citation using embeddings and vector search.',
-    technologies: ['.NET', 'Python', 'FastAPI', 'Angular', 'PostgreSQL', 'pgvector', 'LLM APIs'],
-    capabilities: [
-      'Document ingestion',
-      'Semantic retrieval',
-      'Grounded answers',
-      'Source citation',
-      'Vector search',
-    ],
   },
 ];
 
@@ -333,9 +305,67 @@ export const ENGINEERING_LAB_INTRO =
 
 export const PERSONAL_PROJECTS_HEADING = 'Personal Projects';
 export const PERSONAL_PROJECTS_INTRO =
-  'A selection of personal, freelance-adjacent and open-source projects spanning full-stack web applications, backend infrastructure, developer tooling, templates and AI experiments.';
+  'Independent and open-source engineering projects, alongside a separately labeled professional project. Private designs and source-reviewed implementations are identified in their write-ups.';
 
 const PERSONAL_PROJECTS_SOURCE: readonly PersonalProject[] = [
+  {
+    slug: 'casewing',
+    title: 'CaseWing',
+    description:
+      'A private, pre-launch immigration practice SaaS focused on grounded conversation, document intelligence, and case workflows.',
+    technologies: ['RAG', 'Embeddings', 'Vector Search', 'Structured Outputs'],
+    language: 'Architecture',
+    isPrivate: true,
+    highlight: 'Private · Architecture design',
+    role: 'Design for document intelligence and secure AI-assisted case workflows.',
+    details: [
+      'CaseWing is a private, pre-launch immigration practice SaaS. A case can accumulate intake notes, uploaded records and research from several sources. The architecture is designed to help a reviewer find the relevant evidence and trace an answer back to the material used.',
+      'An illustrative case starts with a synthetic intake packet. A reviewer asks which documents support a timeline. Retrieval returns authorized passages, the answer includes citations, and the reviewer can open the original passages to check dates or resolve conflicting information.',
+      'Document parsing, tenant-scoped retrieval and review are the design focus of this case study. The workflow describes target behavior for the private product.',
+    ],
+    flow: [
+      'Document intake',
+      'Text extraction',
+      'Tenant-scoped index',
+      'Retrieval',
+      'Cited response',
+      'Human review',
+    ],
+    architecture: [
+      'Ingestion separates original documents from derived text, chunks and embeddings. Each derived record carries tenant, case, document and source-location identifiers so access and citations can be traced back to the original file.',
+      'The retrieval service applies tenant and case permissions before retrieving context. The answer contract includes citation IDs and an insufficient-evidence outcome. A response validator checks that cited IDs were included in the authorized retrieval set.',
+      'Workflow actions are modeled as proposals with typed arguments. A reviewer can correct or reject a proposal before a case record changes. An evaluation suite could use synthetic documents to test missing evidence, conflicting dates and cross-case isolation.',
+    ],
+  },
+  {
+    slug: 'express-appraisals-ai',
+    title: 'Express Appraisals AI',
+    description:
+      'A private commercial appraisal report workflow that brings together structured property data, comparable selection, market material, and AI-assisted narrative review.',
+    technologies: ['.NET', 'Angular', 'Structured Data', 'Report Generation'],
+    language: 'C#',
+    isPrivate: true,
+    highlight: 'Private · In development',
+    role: 'Commercial appraisal workflow engineering with appraiser review.',
+    details: [
+      'Commercial appraisal reports bring together property facts, market material, comparable properties and narrative analysis. This private tool supports that assembly process and keeps the appraiser responsible for the report’s conclusions.',
+      'The reviewed source includes comparable capture and suggestion rules, market libraries, narrative review surfaces, consistency checks and template-backed export. In a synthetic example, an appraiser starts from a subject property, selects comparable records and checks suggested language against the underlying figures.',
+      'The useful review moment comes when the narrative and the structured data disagree. The appraiser can inspect the values and source material, revise the narrative, and export the reviewed report using the configured template.',
+    ],
+    flow: [
+      'Property data',
+      'Comparables and market sources',
+      'Narrative draft',
+      'Consistency checks',
+      'Appraiser review',
+      'Export',
+    ],
+    architecture: [
+      'The report workspace combines structured valuation inputs with selections from comparable and market libraries. Selection rules narrow the set of candidates, and the appraiser decides which records belong in the report.',
+      'Narrative assistance operates alongside deterministic consistency checks. Rules inspect details such as table-to-text alignment and dates. Suggestions pass through a review surface before becoming approved text.',
+      'The export boundary combines the reviewed report data with a configurable template and branding. Keeping document generation downstream of review gives the appraiser a way to compare the editable workspace with the final deliverable.',
+    ],
+  },
   {
     slug: 'yeg-neighbourhood-lens',
     title: 'YEG Neighbourhood Lens',
@@ -359,14 +389,9 @@ const PERSONAL_PROJECTS_SOURCE: readonly PersonalProject[] = [
     highlight: 'Open data · Civic intelligence product',
     role: 'Independent full-stack product covering data import workers, PostGIS aggregation, resilient API contracts, Angular UX, AI-assisted neighbourhood briefs and production-safe refresh behavior.',
     details: [
-      'YEG Neighbourhood Lens is a full-stack civic-data product built around a real local question: how can people compare Edmonton neighbourhoods without manually reading dozens of open-data tables?',
-      'The app imports City of Edmonton datasets into PostgreSQL/PostGIS, cleans and aggregates them by neighbourhood, calculates percentiles, and serves prepared API responses to an Angular frontend.',
-      'The system is intentionally built like a production app, not a static demo. The API applies migrations, a worker refreshes datasets on schedules, and failed imports keep the last good data instead of publishing nulls or fake zeros.',
-      'The UI presents housing assessment trends, parks and playgrounds, transit access, permits, service requests, trees, naturalized areas, licensed pets, libraries, schools and data-source freshness in plain language.',
-      'AI-generated neighbourhood briefs are supported with guardrails. The app can fall back cleanly when model calls fail, and the UI avoids exposing internal errors to users.',
-      'A major engineering challenge was data trust. Some civic datasets are current, some are historical, some have missing fields, and some only support estimates. The product has to show useful information while being honest about sample size and source limits.',
-      'Recent hardening added smart import behavior: restarts skip fresh datasets, important sources reject empty responses, source refreshes run in transactions, and the UI keeps last good data when Edmonton endpoints fail.',
-      'This project demonstrates full-stack product ownership across architecture, data modelling, import reliability, API design, Angular UX, testing, local orchestration and deployment planning.',
+      'Edmonton publishes datasets that answer different neighbourhood questions, but each source comes with its own geometry, identifiers and update cadence. YEG Neighbourhood Lens assembles those sources into a consistent comparison experience.',
+      'Someone comparing two neighbourhoods can look at mobility, housing and public amenities in one place, then check when the underlying data was refreshed. The frontend uses prepared API responses so each view can work from the same normalized figures.',
+      'The repository also contains a Gemini summary generator. The public demo was verified for access. The active model path in that deployment remains unverified.',
     ],
     flow: [
       'Open Data',
@@ -377,12 +402,9 @@ const PERSONAL_PROJECTS_SOURCE: readonly PersonalProject[] = [
       'Angular UI',
     ],
     architecture: [
-      '.NET Aspire coordinates API, worker, PostgreSQL/PostGIS, Redis and RabbitMQ for realistic local development.',
-      'Worker imports civic datasets on source-appropriate schedules and wraps refreshes in transactions so bad imports do not wipe good data.',
-      'PostgreSQL/PostGIS stores neighbourhood boundaries, civic points, geometry-backed assets and aggregated metrics.',
-      'ASP.NET Core API serves prepared neighbourhood detail, comparison, map, source freshness and personal-fit responses.',
-      'Angular 22 frontend turns raw metrics into readable cards, trends, comparisons, source notes and resilient empty/error states.',
-      'AI summary generation supports multiple model tiers and falls back to deterministic summaries when providers fail.',
+      'Import workers fetch and normalize datasets before publishing them to PostgreSQL. PostGIS associates points and other spatial features with neighbourhood geometry so the API can expose neighbourhood-level aggregates.',
+      'The API serves prepared comparisons and uses Redis for cache-aside reads. Scheduled imports and last-good data handling separate upstream availability from what readers see on the site.',
+      'A refresh should make data freshness observable. If a feed fails or yields incomplete rows, the workflow can preserve the prior usable snapshot. The Angular client can keep presenting the last successful results with their source and freshness information.',
     ],
     visualStats: [
       {
@@ -410,20 +432,6 @@ const PERSONAL_PROJECTS_SOURCE: readonly PersonalProject[] = [
         tone: 'violet',
       },
     ],
-    keyPoints: [
-      'Production-safe background data imports',
-      'PostGIS civic-data aggregation',
-      'Angular neighbourhood comparison UI',
-      'Source freshness and data-quality handling',
-      'AI brief generation with graceful fallback',
-      'Automated tests for import safety and API behavior',
-    ],
-    demoValue: [
-      'Shows a real local product idea, not a toy CRUD app',
-      'Demonstrates full-stack architecture across API, worker, database, frontend and deployment',
-      'Highlights data-quality judgment: old data, missing fields, low samples and broken imports are handled honestly',
-      'Strong portfolio story for .NET, Angular, Postgres/PostGIS, background workers and AI-assisted product features',
-    ],
     nextSteps: [
       'Deploy demo at yeglens.sandeepbuilds.com with production environment variables and scheduled worker behavior',
       'Add a public project README with data-source architecture and screenshots',
@@ -435,20 +443,16 @@ const PERSONAL_PROJECTS_SOURCE: readonly PersonalProject[] = [
     slug: 'project-jupiter',
     title: 'Project Jupiter',
     description:
-      "Contributed to Canada's leading AI-native immigration platform, building secure backend APIs, workflow automation and Angular dashboard features used by thousands of applicants navigating complex immigration processes.",
+      'Contributed secure backend APIs, workflow automation and Angular dashboard features to an AI-enabled immigration platform.',
     technologies: ['.NET', 'Angular', 'PostgreSQL', 'Azure', 'AI/ML APIs'],
     language: 'C#',
     isPrivate: true,
-    highlight: "Canada's #1 AI immigration platform",
+    highlight: 'Private · Professional contribution',
     role: 'Professional full-stack contribution across secure APIs, Angular workflow screens, automation support, and production-oriented feature delivery.',
     details: [
-      'Project Jupiter represents professional full-stack work on an AI-native immigration platform. My contributions were focused on building secure backend APIs, workflow automation, and Angular dashboard features that supported real applicant and operations workflows.',
-      'The important engineering challenge was turning complicated immigration-process steps into maintainable software. That meant clear API contracts, predictable frontend states, role-aware workflows, and careful handling of user-submitted data.',
-      'On the backend side, the work involved .NET APIs, validation, data access patterns, integration boundaries, and service logic that could support production usage without leaking implementation complexity into the UI.',
-      'On the frontend side, Angular screens needed to be practical and task-oriented. Users and internal teams need workflows that are understandable, responsive, and resilient when data is loading, missing, invalid, or changing.',
-      'The most portfolio-relevant part of this work is the combination of product complexity and engineering restraint. Immigration workflows can involve many states, documents, user roles, review paths, and edge cases. A strong implementation has to make those workflows usable without exposing unnecessary backend complexity.',
-      'AI-related features also need thoughtful boundaries. The goal is not to make every screen feel magical; the goal is to use AI where it can reduce friction, support decision-making, or improve workflow speed while the core system remains understandable and auditable.',
-      'Because this is professional/private work, proprietary business rules, internal architecture, client data, and implementation details are intentionally excluded. The public takeaway is the type of engineering involved: secure APIs, workflow-heavy UI, production support, and AI-assisted product functionality.',
+      'Project Jupiter represents professional full-stack contributions to an AI-enabled immigration platform. My scope included secure API work, workflow automation and Angular screens that supported applicant and operations workflows.',
+      'Multi-step workflows need to survive normal interruptions. An example is an applicant returning to a partially completed intake. The interface needs to reflect saved state and explain validation failures while the backend independently verifies access to the record.',
+      'This write-up describes the engineering responsibilities at a public level. The flow is a sanitized example of an application workflow.',
     ],
     flow: [
       'Applicant',
@@ -459,22 +463,9 @@ const PERSONAL_PROJECTS_SOURCE: readonly PersonalProject[] = [
       'AI Services',
     ],
     architecture: [
-      'Angular dashboard for applicant and internal workflow experiences',
-      '.NET APIs for validated, role-aware operations',
-      'Workflow logic for multi-step application and review processes',
-      'Persistent data layer for applicant, case, and operational records',
-      'AI service boundaries for assisted workflow functionality',
-    ],
-    keyPoints: [
-      'Secure full-stack feature development',
-      'Workflow automation and dashboard support',
-      'API validation and integration boundaries',
-      'Sanitized professional project details',
-    ],
-    demoValue: [
-      'Shows experience working on real production software with sensitive user workflows',
-      'Demonstrates ability to build both API and Angular features inside a larger product',
-      'Communicates AI product experience without exposing private client implementation details',
+      'Angular components present workflow state and user feedback. The API translates user actions into typed requests and validates fields and permissions before accepting changes.',
+      'The permissions boundary belongs on the server. Interface visibility improves the experience for different roles, while request-level authorization determines which workflow records and actions each caller may access.',
+      'Automation sits behind the API boundary. For a long-running operation, the interface should be able to observe pending, completed and failed outcomes while the workflow records remain the authoritative source.',
     ],
     nextSteps: [
       'Keep public portfolio language sanitized while emphasizing engineering responsibilities',
@@ -483,54 +474,30 @@ const PERSONAL_PROJECTS_SOURCE: readonly PersonalProject[] = [
   },
   {
     slug: 'saas-factory',
-    title: 'SaaS Factory — core-platform',
+    title: 'CorePlatform',
     description:
-      'Designed and built a multi-tenant SaaS bootstrapping platform providing shared authentication, billing, feature-flag management and tenant isolation as reusable infrastructure for rapidly launching new product lines.',
-    technologies: ['.NET', 'Angular', 'PostgreSQL', 'Stripe', 'Docker', 'Azure'],
+      'A private architecture study for reusable SaaS foundations and specification-driven development.',
+    technologies: ['.NET', 'Angular', 'PostgreSQL'],
     language: 'C#',
     isPrivate: true,
-    highlight: 'Multi-tenant SaaS platform',
-    role: 'Independent platform architecture concept for reusable SaaS foundations, tenant boundaries, subscription-aware features, and shared operational screens.',
+    highlight: 'Private · Architecture design',
+    role: 'Independent platform architecture and engineering workflow design.',
     details: [
-      'SaaS Factory is a core-platform concept for rapidly launching SaaS products with shared foundations instead of rebuilding authentication, tenant setup, billing, feature flags, and common admin workflows every time.',
-      'The main design idea is multi-tenancy. A useful SaaS foundation needs a clear tenant boundary, predictable user and role management, and backend rules that prevent data or configuration from crossing between customers.',
-      'The backend direction uses .NET APIs as the contract layer, PostgreSQL for structured application data, and integration points for billing and subscription-aware feature access.',
-      'The Angular side is designed around operational screens: tenant administration, account configuration, plan or feature visibility, and reusable UI patterns that can support several product lines.',
-      'A platform like this is less about one flashy feature and more about reducing repeated product setup. Auth, tenant switching, billing state, role management, audit-friendly admin screens, and feature access rules are the unglamorous pieces that make SaaS products easier to launch and maintain.',
-      'The architecture needs discipline because multi-tenancy can become risky quickly. The backend must own tenant isolation instead of trusting the UI. Queries, commands, authorization checks, and background work all need to understand which tenant owns the operation.',
-      'This project is useful in a portfolio because it shows product-platform thinking: not just building an app, but designing the reusable base that future apps can inherit.',
-      'The architecture is intentionally platform-oriented. The goal is not a single demo screen, but a repeatable foundation that can support new business ideas without starting from an empty repo each time.',
+      'CorePlatform is a private architecture design for giving new SaaS products a shared foundation. Tenant setup, memberships, billing events and feature access tend to recur across products, and duplicating those decisions makes them harder to audit and evolve.',
+      'The development workflow starts from a written specification. Tenant boundaries, allowed role changes and billing outcomes become acceptance criteria, then a reviewer can check implementation work against those criteria and regression cases.',
+      'A representative scenario is an administrator changing a plan while a billing event is retried. The design should converge on the same entitlements and give support staff enough history to explain the resulting access. Delivery status is unverified.',
     ],
     flow: [
-      'Tenant Admin',
-      'Angular Portal',
-      '.NET API',
-      'Auth & Roles',
-      'PostgreSQL',
-      'Billing / Flags',
+      'Specification',
+      'Acceptance criteria',
+      'Scoped implementation',
+      'Contract tests',
+      'Human review',
     ],
     architecture: [
-      'Tenant-aware Angular portal for admin and product configuration',
-      '.NET API layer enforcing tenant, role, and subscription rules',
-      'PostgreSQL schema designed around account, user, tenant, and feature data',
-      'Billing integration boundary for plan and subscription state',
-      'Feature-flag layer for enabling capabilities by tenant or plan',
-    ],
-    keyPoints: [
-      'Multi-tenant SaaS foundation',
-      'Shared authentication and authorization concepts',
-      'Subscription and feature-flag boundaries',
-      'Reusable platform patterns for new products',
-    ],
-    demoValue: [
-      'Shows architecture thinking beyond a single CRUD application',
-      'Highlights tenant isolation, authorization, and reusable platform design',
-      'Connects backend, frontend, billing, and deployment concerns into one product foundation',
-    ],
-    nextSteps: [
-      'Add tenant onboarding flow and seeded demo accounts',
-      'Document tenant isolation strategy and local setup with Docker',
-      'Add test coverage around authorization and feature access rules',
+      'A .NET API owns tenant context, service authorization and command validation. PostgreSQL stores tenant-bound records, while the Angular portal exposes permitted administration workflows.',
+      'Billing events enter through an integration boundary. A proposed idempotent handler records the event identity and applies entitlement changes once. Product features consult the entitlement model rather than duplicating subscription interpretation.',
+      'Architectural standards can be exercised as contract tests. Useful scenarios include a cross-tenant lookup, a revoked membership, a repeated billing event and a migration with existing tenant data.',
     ],
   },
   {
@@ -544,33 +511,15 @@ const PERSONAL_PROJECTS_SOURCE: readonly PersonalProject[] = [
     highlight: 'Open source · Self-hosted SQS alternative',
     role: 'Backend infrastructure project exploring queue semantics, worker processing, retries, delayed messages, and dead-letter handling in .NET.',
     details: [
-      'LiteQueue.NET is a backend infrastructure project exploring how queueing concepts work when implemented as a self-hosted service. It is designed as a lightweight alternative for local development, small systems, or learning scenarios where a full cloud queue is not required.',
-      'The API supports queue creation and message publishing through a .NET 8 Web API. Messages can be consumed by background services, delayed for future processing, retried after failure, and eventually moved into dead-letter handling when they cannot be processed successfully.',
-      'Redis is used as the fast backing store for queue state and message movement. This makes the project useful for exploring practical concepts such as visibility, delayed work, retry attempts, pub/sub notifications, and scheduled jobs.',
-      'The interesting part of this project is not just CRUD over queue records. The important engineering questions are around reliability: what happens when a worker fails, when a message is retried, when processing is duplicated, and when failed work needs to be inspected later.',
-      'A queue project becomes meaningful when it exposes operational behavior. Producers need predictable enqueue responses. Consumers need a safe way to receive work. Failed messages need attempt tracking. Delayed messages need scheduling semantics. Dead-letter queues need to preserve enough context for later investigation.',
-      'This project also connects directly to professional message-processing experience. Concepts like visibility, retry limits, delayed processing, and dead-letter handling are much easier to understand when implemented in a smaller system rather than only consumed as cloud features.',
-      'The design direction is intentionally API-first. A developer should be able to run the service locally, create a queue, publish messages, consume work, observe retries, and understand the message lifecycle through clear endpoints and logs.',
-      'This project demonstrates production-style thinking in a smaller package: APIs, background workers, Docker setup, retry behaviour, clean architecture, and operational concepts that are similar to larger message-processing systems.',
+      'LiteQueue.NET is a self-hosted .NET and Redis queue built to explore the lifecycle of asynchronous work. It gives producers an HTTP interface while delayed messages, retry decisions and failed work can be handled separately.',
+      'Consider a message whose downstream call is temporarily unavailable. The retry path needs to preserve attempt information and defer the next attempt. When the retry policy is exhausted, the dead-letter path gives the operator a record to investigate.',
+      'The queue is a useful test bed for questions that show up in larger message-driven systems. A consumer that can be invoked more than once needs a stable way to recognize work it already completed.',
     ],
     flow: ['Producer API', 'Queue Store', 'Redis', 'Worker', 'Retry Policy', 'Dead Letter'],
     architecture: [
-      '.NET 8 Web API for queue and message operations',
-      'Redis-backed storage for fast queue state and message movement',
-      'Background worker loop for scheduled, delayed, and retryable work',
-      'Retry policy with attempt tracking and recoverable failure states',
-      'Dead-letter path for messages that repeatedly fail',
-    ],
-    keyPoints: [
-      'Self-hosted queue API with .NET 8',
-      'Redis-backed message storage',
-      'Delayed messages, retries and dead-letter concepts',
-      'Built to explore reliability patterns',
-    ],
-    demoValue: [
-      'Demonstrates backend infrastructure thinking instead of only app screens',
-      'Shows practical understanding of queues, workers, retries, and failure recovery',
-      'Useful as a learning project and a foundation for local async workflow experiments',
+      'The .NET Web API is the entry point for queue and message operations. Redis backs queue state and message movement, and background workers handle scheduled and delayed work.',
+      'Retries and dead-letter handling give failures explicit destinations. Attempt metadata belongs with the message lifecycle so delayed work and terminal failures can be understood from the same record.',
+      'Redis makes the system simple to run locally. Durability across interruptions depends on deployment configuration, and a production evaluation would exercise worker restarts, queue recovery and duplicate delivery.',
     ],
     nextSteps: [
       'Add a small dashboard for queue depth, failed messages, and worker status',
@@ -593,36 +542,15 @@ const PERSONAL_PROJECTS_SOURCE: readonly PersonalProject[] = [
     highlight: 'Public · Full-stack API + SPA',
     role: 'Full-stack admin platform demonstrating authenticated Angular workflows, ASP.NET Core API contracts, role/permission policies, EF Core persistence and practical UI state handling.',
     details: [
-      'Members Management Platform is a public full-stack application built around common business administration workflows: authentication, member records, role-aware access, search/filtering, paging, forms and CRUD operations over structured member data.',
-      'The backend API provides the protected contract for member data. It owns validation, persistence, authorization boundaries, Swagger documentation, health checks, rate limiting, centralized exception handling and consistent responses so the frontend is not forced to guess how the system behaves.',
-      'The Angular SPA focuses on practical screens: login, guarded routes, searchable member lists, expired-only filtering, profile details, add/edit modals, delete confirmation, loading states and API error handling. A useful admin app has to be quick to scan and predictable during repeated use.',
-      'The project is a good example of clean separation across the stack. The frontend handles interaction and presentation, while the API owns rules, data access, authentication, role/permission checks and business operations.',
-      'For portfolio purposes, this project is valuable because it represents the kind of business software many teams actually maintain: authenticated users, role-based screens, edit forms, search or list workflows, validation messages, and database-backed state.',
-      'A strong version of this project should not rely on frontend hiding alone. The API should enforce who can view, create, update, or delete records. The UI should improve usability, but the backend should own the security boundary.',
-      'The public repos were cleaned for presentation: generated SQLite files and editor metadata were removed, safe config placeholders were documented, README files were rewritten, package naming was corrected, tests were fixed and GitHub descriptions were updated.',
-      'The project also demonstrates maintainable full-stack structure. Shared response shapes, predictable error contracts, form-level validation, route guards, focused API services and clear README setup notes make the application easier to reason about as it grows.',
-      'This type of project is valuable in a portfolio because it demonstrates everyday production skills: secure API design, UI state management, form validation, database-backed workflows, and maintainable full-stack structure.',
+      'This project pairs an Angular interface with an ASP.NET Core API for managing member records. People can sign in, search and filter records, and use protected screens for member operations.',
+      'The frontend carries the interaction state for forms, navigation and filters. A rejected update needs a useful error in the UI while the API remains responsible for the validation and permission decision.',
+      'The public frontend and backend repositories make the contract visible from both sides. A reviewer can follow a protected request and see where a form value becomes an API input and a stored member record.',
     ],
     flow: ['User', 'Angular SPA', 'Auth Guard', '.NET API', 'Member Service', 'SQLite / EF'],
     architecture: [
-      'Angular SPA with protected routes, JWT token storage, interceptors, forms, profile panels, member lists and responsive Tailwind/DaisyUI screens',
-      'Authentication flow with route guards in the UI and policy-based authorization enforced by the API',
-      'ASP.NET Core 8 API for member operations, validation, Swagger/OpenAPI, health probes, rate limiting and response contracts',
-      'Application/service layer using MediatR handlers, FluentValidation, AutoMapper and role-aware operations',
-      'EF Core with SQLite local persistence for users, members, roles, permissions and seeded demo data',
-    ],
-    keyPoints: [
-      'Public frontend and backend repositories',
-      'JWT authentication and member profile workflows',
-      'Role/permission-aware administrative screens',
-      'Separation between frontend and backend responsibilities',
-      'Practical CRUD, validation, filtering and paging patterns',
-    ],
-    demoValue: [
-      'Shows practical full-stack business application development',
-      'Demonstrates secure boundaries between UI and API responsibilities',
-      'Easy for hiring teams to understand because the workflow is familiar',
-      'Shows public-repo care through cleaned history, documentation and working Angular tests',
+      'Angular owns client routing and form state. A JWT is sent with protected requests, and ASP.NET Core validates it and applies access checks to API operations.',
+      'The API mediates member queries and updates through EF Core and SQLite. Search parameters and member-edit payloads use different contracts because they solve different problems.',
+      'Client route guards and server authorization serve separate parts of the interaction. Useful regression cases include a direct request without a token, an allowed search, a disallowed role and invalid update fields.',
     ],
     nextSteps: [
       'Add screenshots and a guided demo walkthrough',
@@ -641,33 +569,15 @@ const PERSONAL_PROJECTS_SOURCE: readonly PersonalProject[] = [
     highlight: 'Public · AI finance assistant',
     role: 'AI application concept combining transaction normalization, Telegram bot interactions, categorization, budget rules, and conversational financial insights.',
     details: [
-      'Telegram Budget Assistant is an AI-powered personal finance concept that uses transaction data to help categorize spending, identify patterns, and surface budget insights through a conversational interface.',
-      'The core workflow starts with importing or receiving transaction-like records. Those records need normalization before any useful categorization or analysis can happen, because financial data often arrives with inconsistent merchant names, descriptions, dates, and categories.',
-      'The AI layer is useful when it supports a real workflow rather than acting as decoration. In this project, LLM APIs can help interpret transaction descriptions, answer spending questions, and explain budget patterns in natural language.',
-      'A responsible version of this project needs guardrails. Personal finance data is sensitive, so the design should consider privacy, minimal data exposure, clear user consent, and careful logging that avoids leaking transaction details.',
-      'The product value is in combining deterministic finance rules with AI-assisted interpretation. Budgets, categories, monthly totals, and alerts should be calculated predictably. AI can then help explain the patterns, classify messy descriptions, or answer natural-language questions.',
-      'This distinction matters because financial applications should not hallucinate totals or silently invent facts. The system should ground answers in stored transactions and computed summaries, while using AI for language understanding and explanation.',
-      'A strong portfolio version would show the complete loop: import sample transactions, normalize them, categorize spending, review uncertain categories, ask questions, and see grounded answers with clear caveats.',
-      'Telegram Budget Assistant demonstrates how AI can sit beside traditional backend logic: ingestion, categorization, persistence, budget rules, summaries, and conversational retrieval all have distinct responsibilities.',
+      'The Telegram Budget Assistant explores how a conversational interface can help people make sense of transaction records. Merchant descriptions can be ambiguous even when amounts and dates are precise.',
+      'In a representative interaction, a user asks what changed in a monthly spending category. The application can calculate totals from transactions, then pass a limited summary to the language layer for explanation.',
+      'The design keeps diagnosis of an uncertain category easy to review. A user correction should update the category used by later summaries without altering the original transaction amount or description.',
     ],
     flow: ['Transactions', 'Normalizer', 'Categorizer', 'Budget Rules', 'LLM API', 'Insights Chat'],
     architecture: [
-      'Transaction ingestion for CSV, API, or sample financial records',
-      'Normalization layer for dates, merchant names, amounts, and descriptions',
-      'Categorization pipeline combining rules and AI-assisted interpretation',
-      'Budget rules and summaries calculated through deterministic backend logic',
-      'Conversational layer for grounded questions about spending patterns',
-    ],
-    keyPoints: [
-      'AI-assisted transaction categorization',
-      'Conversational spending insights',
-      'Privacy-aware personal finance direction',
-      'Backend workflow plus LLM integration',
-    ],
-    demoValue: [
-      'Shows practical AI integration around a real user problem',
-      'Demonstrates awareness of privacy, grounding, and deterministic calculations',
-      'Connects backend processing with conversational UX instead of using AI as decoration',
+      'The Telegram bot is the interface boundary. The transaction processing path normalizes records and prepares category and budget data for requests from the conversation layer.',
+      'Budget arithmetic and grouping are deterministic. The language model supports interpretation and explanation using prepared data, with ambiguous classifications available for review in the design.',
+      'A useful next reliability check is to run the same fixture through category correction, monthly aggregation and conversational explanation. Each layer should agree on the resulting totals and scope.',
     ],
     nextSteps: [
       'Add sample anonymized transaction dataset for demo mode',
@@ -686,31 +596,15 @@ const PERSONAL_PROJECTS_SOURCE: readonly PersonalProject[] = [
     highlight: 'Public · Starter template',
     role: 'Full-stack starter template designed to give new projects a production-minded foundation instead of an empty repo.',
     details: [
-      'Aspire Angular Clean Template is a public starter template for building full-stack applications with .NET Aspire, ASP.NET Core Minimal APIs, Angular, PostgreSQL and Clean Architecture-style layering.',
-      'The project is useful because many applications repeat the same early decisions: solution structure, API boundaries, frontend setup, local orchestration, database wiring, identity scaffolding, logging, telemetry and test project organization.',
-      'Instead of treating those foundations as afterthoughts, the template brings them into the first commit. A new project can start with separate Domain, Application, Infrastructure, Web, AppHost and ServiceDefaults projects, with the Angular client living beside the API host.',
-      'The Aspire AppHost gives local development a more realistic shape by coordinating the API, PostgreSQL and dashboard diagnostics. This makes local logs, service URLs, traces and container state easier to inspect while the app is still small.',
-      'The Angular side provides a modern standalone-component baseline and generated API-client direction, so frontend screens can call typed backend contracts rather than hand-maintaining request shapes.',
-      'For portfolio purposes, the template shows engineering taste: clear boundaries, useful defaults, observability, repeatable setup, documentation and attention to what future projects need before they grow messy.',
+      'This template is a starting point for .NET and Angular projects that need a repeatable local environment. It brings together the API, Angular frontend, database orchestration, identity scaffolding and test projects.',
+      'The common development loop is to start the application stack, run a request through the frontend and inspect the result across the API and database. OpenTelemetry and Serilog make that path easier to follow while services are still small.',
+      'Template value depends on the contracts surviving reuse. A second application should be able to change its domain model without recreating its local service wiring or mixing application rules into the infrastructure layer.',
     ],
     flow: ['Developer', 'AppHost', 'Web API', 'Angular UI', 'PostgreSQL', 'Telemetry'],
     architecture: [
-      '.NET Aspire AppHost for orchestration, local service URLs and diagnostics',
-      'ASP.NET Core Web project hosting Minimal APIs and the Angular client',
-      'Domain, Application and Infrastructure layers for clean responsibility boundaries',
-      'PostgreSQL integration for realistic local persistence',
-      'Serilog and OpenTelemetry hooks for production-minded observability',
-    ],
-    keyPoints: [
-      'Reusable full-stack project foundation',
-      'Clean Architecture-inspired solution organization',
-      'Local orchestration with .NET Aspire',
-      'Observability and testing built into the template',
-    ],
-    demoValue: [
-      'Shows ability to package engineering patterns into reusable developer tooling',
-      'Communicates full-stack architecture judgment beyond one product feature',
-      'Useful as a public starter for future apps, demos and client prototypes',
+      '.NET Aspire assembles the local app graph and coordinates dependencies such as the API and PostgreSQL. The Angular frontend consumes the API through the same contract used by normal clients.',
+      'Clean Architecture boundaries separate domain and application code from persistence and host configuration. Identity scaffolding supplies a starting point for authentication that the consuming application can adapt.',
+      'Telemetry and layered tests support different levels of investigation. Unit tests can cover application logic, while API or integration tests can cover serialization, service registration and database behavior.',
     ],
     nextSteps: [
       'Add a guided template usage checklist for renaming and first-product setup',
@@ -729,12 +623,9 @@ const PERSONAL_PROJECTS_SOURCE: readonly PersonalProject[] = [
     highlight: 'Public · Delivery workflow',
     role: 'Workflow application concept for delivery operations, driver-facing status updates and business process visibility.',
     details: [
-      'DeliverCheck Platform is a public workflow project focused on delivery operations. It explores how driver-facing flows, dispatch-style statuses and business process screens can be organized into a maintainable application.',
-      'Delivery software is interesting because the workflow is always moving. A shipment, driver, customer, stop or proof-of-delivery record can change state quickly, and the UI has to make those states understandable without overwhelming the user.',
-      'The project direction emphasizes operational clarity: users need to know what is pending, active, delayed, completed or blocked. Those states should be easy to scan and consistent across the app.',
-      'A strong delivery platform also needs good boundaries between presentation and business logic. The UI can make workflows easier to use, but status transitions, validation and record ownership should be predictable and enforceable.',
-      'This project connects to the kind of business software I enjoy building: practical workflows, role-aware actions, clean screens, simple state language and data that helps people make decisions quickly.',
-      'For portfolio purposes, DeliverCheck shows that I can think beyond static pages and into operational products where timing, statuses, users and process reliability matter.',
+      'DeliverCheck is a TypeScript workflow template for driver-facing delivery activity and operations visibility. The template focuses on the sequence of actions a driver or operator needs across a delivery.',
+      'An example is a driver reaching a stop and recording an exception. The driver needs one clear next action, while operations needs to understand the stop’s latest state and why it changed.',
+      'The existing template explores interfaces and workflow structure. Durable delivery records, server-enforced transitions and role separation are future integration work.',
     ],
     flow: [
       'Driver',
@@ -745,22 +636,9 @@ const PERSONAL_PROJECTS_SOURCE: readonly PersonalProject[] = [
       'Customer Proof',
     ],
     architecture: [
-      'Driver-facing workflow screens for delivery actions and status updates',
-      'Operational views for tracking work across active and completed delivery states',
-      'Status model designed around pending, active, completed and exception paths',
-      'Reusable TypeScript structure for screens, workflow state and UI composition',
-      'Room for future API, persistence and role-based access boundaries',
-    ],
-    keyPoints: [
-      'Workflow-focused product thinking',
-      'Driver and operations experience design',
-      'Status tracking and process visibility',
-      'Public project cleaned for portfolio presentation',
-    ],
-    demoValue: [
-      'Shows interest in real business operations rather than only portfolio visuals',
-      'Demonstrates how UI structure can support repeated daily workflows',
-      'Pairs well with freelance logistics client experience',
+      'The template organizes driver screens and operational views around delivery state. Shared TypeScript structures help those screens speak the same language about active, completed and exceptional work.',
+      'A future API would validate allowed transitions and record actor, timestamp and reason for each change. That record would support a delivery timeline for operations and safe retries from a driver device.',
+      'If offline updates are added, stable operation IDs and server conflict rules would be useful. Validation scenarios should cover duplicate submissions, stale state and exceptions that need human follow-up.',
     ],
     nextSteps: [
       'Add API-backed delivery records and seeded demo data',
@@ -772,57 +650,75 @@ const PERSONAL_PROJECTS_SOURCE: readonly PersonalProject[] = [
     slug: 'jules-supervisor',
     title: 'Jules Supervisor',
     description:
-      'Developer tooling for supervising AI-assisted coding work, tracking automated tasks and making generated changes easier to inspect, review and trust.',
-    technologies: ['TypeScript', 'Developer Tools', 'AI Agents', 'Automation'],
-    language: 'TypeScript',
+      'A Node.js dashboard that coordinates coding-agent tasks, tracks dependencies, escalates ambiguous questions, and applies configurable pull-request controls.',
+    technologies: ['Node.js', 'Express', 'MySQL', 'Jules API', 'GitHub API', 'Telegram'],
+    language: 'JavaScript',
     githubUrl: 'https://github.com/sandeepyeg/jules-supervisor',
-    highlight: 'Public · AI developer tooling',
-    role: 'AI workflow supervision tool focused on keeping automated coding work visible, reviewable and accountable.',
+    highlight: 'Open source · Agent supervision',
+    role: 'Independent engineering project for supervised coding-agent workflows.',
     details: [
-      'Jules Supervisor is a developer tooling project focused on a problem I care about: AI-assisted coding can move fast, but the work still needs visibility, review boundaries and human ownership.',
-      'The project direction is about supervising automated coding tasks rather than blindly trusting them. A useful tool should help developers understand what the agent is doing, what changed, what assumptions were made and where review is needed.',
-      'AI coding workflows can fail in subtle ways. They can modify too much, ignore local conventions, add unnecessary abstractions, miss security concerns or create tests that only prove the generated implementation. Supervision tools should make those risks easier to notice.',
-      'The project fits my broader AI philosophy: agents are valuable when they increase momentum and context awareness, but they should not become invisible decision-makers inside the development process.',
-      'From a portfolio perspective, Jules Supervisor shows interest in developer experience, automation, code-review flow and responsible AI-assisted engineering rather than only AI chatbot features.',
-      'The most important product idea is trust through inspectability. Developers should be able to trace the task, review the diff, understand the plan and decide whether the final change belongs in the codebase.',
+      'Jules Supervisor coordinates Google Jules coding sessions from an operator dashboard. A phase can contain multiple tasks, and the supervisor tracks the relationships between them so independent work can proceed while prerequisites are still running.',
+      'A typical task moves from a submitted specification to a Jules session and then to a pull request. If Jules asks a question, the supervisor can route a low-risk answer to a model or escalate the question to a person through Telegram.',
+      'The public repository includes tests for dependencies, AI routing and branch safety. Phase-branch merges depend on configuration. Those distinctions matter when evaluating how much authority the automation has in a particular deployment.',
     ],
-    flow: ['Developer', 'AI Task', 'Supervisor', 'Change Review', 'Decision', 'Repository'],
+    flow: [
+      'Task specification',
+      'Dependency check',
+      'Agent session',
+      'Model or human response',
+      'PR checks',
+      'Review',
+    ],
     architecture: [
-      'Task tracking layer for AI-assisted coding work and execution state',
-      'Review-oriented interface for inspecting generated changes and assumptions',
-      'Workflow boundaries around task status, review outcome and repository impact',
-      'Developer-tooling mindset focused on transparency and accountability',
-      'Future room for integrations with GitHub, local repositories and CI signals',
+      'An Express API exposes task and phase operations, and MySQL persists state. A worker polls Jules and GitHub so the dashboard and policy logic can act on session and pull-request updates.',
+      'Question routing, pull-request review and task scheduling are separate decisions. A model can assist with a review or a question, while branch checks and configured policy determine the available follow-up actions.',
+      'The main branch is outside the automated merge path. A useful evaluation fixture would replay a dependency failure, an ambiguous question and a pull request against a protected target, then compare actual decisions with the expected escalation or block.',
     ],
-    keyPoints: [
-      'AI-assisted developer tooling',
-      'Reviewability and task supervision',
-      'Responsible automation workflow',
-      'Developer experience beyond ordinary CRUD apps',
+  },
+  {
+    slug: 'sandeep-builds-portfolio',
+    title: 'Sandeep Builds Portfolio',
+    description:
+      'The public site itself is an Angular publishing project with prerendered HTML, interactive case studies, and a repeatable browser-test workflow.',
+    technologies: ['Angular', 'TypeScript', 'GSAP', 'Playwright', 'Nginx', 'Cloudflare'],
+    language: 'TypeScript',
+    githubUrl: 'https://github.com/sandeepyeg/sandeep-builds-portfolio',
+    highlight: 'Public source · Web delivery',
+    role: 'Design, implementation, and delivery of the public portfolio.',
+    details: [
+      'The site has to do two jobs: deliver readable content to a visitor or crawler immediately and progressively add interactions such as project readers, navigation and motion.',
+      'Project and article data lives separately from the templates. A content edit reuses the same reading layout and comes through the same production build as a component change.',
+      'A release can be checked locally against the built output before the browser assets are served publicly. Live checks then verify the real download, Cloudflare email behavior and interactive controls.',
     ],
-    demoValue: [
-      'Shows thoughtful AI engineering beyond prompt demos',
-      'Connects directly to modern coding-agent workflows',
-      'Demonstrates concern for review, safety and maintainability',
+    flow: [
+      'Typed content',
+      'Angular prerender',
+      'Static assets',
+      'Nginx origin',
+      'Cloudflare edge',
+      'Browser hydration',
     ],
-    nextSteps: [
-      'Add GitHub issue or pull-request integration ideas',
-      'Add screenshots showing task state and review flow',
-      'Document what kinds of AI work should require extra review',
+    architecture: [
+      'Angular prerenders the home page and payments case study to HTML. The browser hydrates the static content to add navigation, detail dialogs and other interactive behavior.',
+      'Static assets are served by Nginx on the origin with Cloudflare in front. Asset URLs generated by the build let the HTML load the correct bundles for a release.',
+      'The test workflow covers content contracts, structured metadata, keyboard navigation, accessible reading surfaces, and desktop and mobile browser behavior.',
     ],
   },
 ];
 
 const PERSONAL_PROJECT_PRIORITY: readonly string[] = [
   'yeg-neighbourhood-lens',
+  'jules-supervisor',
+  'casewing',
+  'express-appraisals-ai',
+  'saas-factory',
   'project-jupiter',
   'lite-queue-net',
   'members-platform',
   'aspire-angular-clean-template',
   'telegram-budget-assistant',
-  'jules-supervisor',
-  'saas-factory',
   'delivercheck-platform',
+  'sandeep-builds-portfolio',
 ];
 
 export const PERSONAL_PROJECTS: readonly PersonalProject[] = PERSONAL_PROJECT_PRIORITY.map(
@@ -958,8 +854,75 @@ export const BLOG_INTRO =
 
 export const BLOG_TOPICS: readonly BlogTopic[] = [
   {
+    slug: 'designing-reliable-ai-software-harnesses',
+    title: 'Designing Reliable AI Software Harnesses',
+    category: 'AI Engineering',
+    summary:
+      'How to specify agent tasks, constrain tool access, test failure paths, and decide when a developer needs to review the result.',
+    points: ['Task specifications', 'Tool boundaries', 'Evaluations', 'Human review'],
+    details: [
+      'A harness surrounds model calls with execution state, tool permissions, validation, and review. Start the task with a specification that names allowed inputs, the expected output schema, acceptance criteria, and conditions that require escalation.',
+      'Give the agent typed tools with narrow permissions. Validate arguments at the tool boundary, keep credentials out of model context, and log actions with a task identifier. Treat repository text and tool output as external data.',
+      'Separate model judgment from policy enforcement. In Jules Supervisor, tasks respect dependencies, uncertain questions can reach a human, and pull-request checks consider the target branch and configurable risk policy.',
+      'Build evaluations around observable outcomes. Replay synthetic cases for invalid outputs, blocked dependencies, duplicate events, and attempts to make changes outside the task scope. Measure whether the harness uses the right tool, asks for review when needed, and produces a trace a developer can explain.',
+      'Close the workflow with a reviewable handoff containing the task specification, the changes, checks that actually ran, and open questions. Require approval at the point where an action becomes hard to reverse.',
+    ],
+    takeaway:
+      'A reliable harness makes the model’s work inspectable and gives deterministic controls and human reviewers authority over consequential actions.',
+  },
+  {
+    slug: 'rag-access-controls-and-citations',
+    title: 'Designing Tenant-Safe RAG with Verifiable Citations',
+    category: 'AI Architecture',
+    summary:
+      'A document assistant needs a clear answer to two questions: which records may it read, and where did each claim come from?',
+    points: ['Tenant permissions', 'Citation validation', 'Index lifecycle', 'Isolation tests'],
+    details: [
+      'Start with the source system. A document has an owner, a tenant, a case and an access policy. Keep those identifiers attached to the extracted text, chunk records and citations so later services can trace each artifact to the original.',
+      'At query time, derive scope from the authenticated caller. Pass that scope into retrieval and limit the search to permitted records. Applying permissions before context is assembled keeps an unauthorized passage away from the model and the response.',
+      'Store stable chunk and source-version identifiers. Ask the model for a structured response with claim and citation fields, then validate each cited identifier against what retrieval actually returned. When the evidence is sparse or conflicting, give the caller an explicit insufficient-evidence outcome.',
+      'Plan for deletion and access changes. A document that is removed, replaced or moved to another case needs a predictable cleanup or reindexing path. Permission checks should remain effective while derived indexes catch up.',
+      'Use synthetic evaluation cases with similar document titles in separate tenants and a user whose access changes mid-workflow. Check both response text and returned citations, because even an uncited passage can influence the answer.',
+    ],
+    takeaway:
+      'Build authorization into retrieval and make source verification part of the response contract.',
+  },
+  {
+    slug: 'testing-coding-agents-with-replay',
+    title: 'Evaluating Coding Agents with Replayable Scenarios',
+    category: 'AI Evaluation',
+    summary:
+      'Record the decisions around a coding agent so changes to models, prompts or policy can be evaluated against the same workflow.',
+    points: ['Trace fixtures', 'Rule-based checks', 'Human escalation', 'Regression testing'],
+    details: [
+      'Record a normalized event sequence for each scenario: the task specification, repository metadata, actions requested by the agent, tool responses and final review decision. Use sanitized fixtures so replays are safe to share and easy to inspect.',
+      'Give each scenario a concrete expected outcome. A missing prerequisite should leave the task queued. An ambiguous instruction should result in a question. A request outside the permitted branch policy should be blocked and visible in the trace.',
+      'Separate checks for deterministic policy from checks for language quality. Branch targeting and tool permissions are exact assertions. A reviewer rubric can score whether a summary cites the evidence it used and whether an escalation gives a developer enough context to decide.',
+      'A useful fixture makes failure actionable. Preserve the first event where a candidate run diverged from its expected outcome. If the model routes to a different tool but still meets policy, compare the quality and cost of the alternative before calling it a regression.',
+      'Maintain scenarios for dependency failures, duplicate messages, malformed tool outputs and ambiguous review decisions. Run a small representative set in CI and use a broader set when changing prompts, tools or model versions.',
+    ],
+    takeaway:
+      'Evaluate the system around the model using observable outcomes and a reviewer-readable trace.',
+  },
+  {
+    slug: 'last-good-data-for-civic-pipelines',
+    title: 'Keeping Civic Dashboards Useful When Data Feeds Fail',
+    category: 'Data Engineering',
+    summary:
+      'Use validated snapshots and freshness metadata to keep a neighbourhood comparison useful through partial imports and upstream outages.',
+    points: ['Staged imports', 'Validation', 'Snapshot publishing', 'Freshness metadata'],
+    details: [
+      'An open-data feed might deliver a successful response with missing columns, empty pages or stale content. A trustworthy pipeline needs validation rules for the result as well as checks for HTTP or parsing errors.',
+      'Stage incoming rows while they are normalized. Check required fields, source identifiers, geometry validity and plausible coverage before the refresh is eligible to publish. A large coverage drop can be recorded for review instead of silently becoming the new baseline.',
+      'Publish the snapshot and its metadata together so readers see a consistent generation of the dataset. If a refresh fails validation, continue serving the last usable version and record the failed attempt separately.',
+      'Expose the source and successful refresh time in the API. The interface can explain that a result is older than usual. Distinguish a measured zero, an unavailable feed and a characteristic the source does not cover.',
+      'Keep cache invalidation tied to a successful publish. Test a failed import, a retry and a complete refresh with the same fixtures so the dashboard moves from old to new data only after the new snapshot is ready.',
+    ],
+    takeaway:
+      'Treat publication as a separate step from ingestion, and give readers enough freshness information to interpret a result.',
+  },
+  {
     slug: 'reliable-callback-webhook-workflows',
-    number: '01',
     title: 'How I Design Reliable Callback and Webhook Workflows',
     category: 'Distributed Systems',
     summary:
@@ -980,7 +943,6 @@ export const BLOG_TOPICS: readonly BlogTopic[] = [
   },
   {
     slug: 'production-troubleshooting-distributed-systems',
-    number: '02',
     title: 'What Production Troubleshooting Taught Me About Distributed Systems',
     category: 'Production Support',
     summary:
@@ -1001,7 +963,6 @@ export const BLOG_TOPICS: readonly BlogTopic[] = [
   },
   {
     slug: 'correct-retry-logic',
-    number: '03',
     title: 'Retry Logic Is Easy. Correct Retry Logic Is Not',
     category: 'Reliability',
     summary:
@@ -1023,7 +984,6 @@ export const BLOG_TOPICS: readonly BlogTopic[] = [
   },
   {
     slug: 'sqs-vs-direct-api-calls',
-    number: '04',
     title: 'AWS SQS vs Direct API Calls: When Async Processing Wins',
     category: 'Cloud Architecture',
     summary:
@@ -1045,7 +1005,6 @@ export const BLOG_TOPICS: readonly BlogTopic[] = [
   },
   {
     slug: 'ai-coding-agents',
-    number: '05',
     title: 'AI Coding Agents: Useful Tool or Dangerous Shortcut?',
     category: 'AI Engineering',
     summary:
@@ -1067,7 +1026,6 @@ export const BLOG_TOPICS: readonly BlogTopic[] = [
   },
   {
     slug: 'ai-does-not-replace-architecture',
-    number: '06',
     title: 'Why AI Does Not Replace Software Architecture',
     category: 'Architecture',
     summary:
@@ -1089,7 +1047,6 @@ export const BLOG_TOPICS: readonly BlogTopic[] = [
   },
   {
     slug: 'clean-architecture-practical-view',
-    number: '07',
     title: 'Clean Architecture: Helpful Discipline or Unnecessary Complexity?',
     category: 'Backend Design',
     summary:
@@ -1116,7 +1073,6 @@ export const BLOG_TOPICS: readonly BlogTopic[] = [
   },
   {
     slug: 'production-ready-portfolio-projects',
-    number: '08',
     title: 'What Makes a Portfolio Project Feel Production-Ready',
     category: 'Portfolio Engineering',
     summary:

@@ -36,5 +36,5 @@ test('reduced motion mode keeps content accessible', async ({ page }) => {
   await page.goto('/');
 
   await expect(page.locator('h1')).toBeVisible();
-  await expect(page.locator('a[href="mailto:johalsandeep64@gmail.com"]').first()).toBeAttached();
+  await expect(page.locator('a[href="mailto:johalsandeepg@gmail.com"]').first()).toBeAttached();
 });

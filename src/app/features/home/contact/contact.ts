@@ -6,9 +6,10 @@ import {
   DestroyRef,
   ElementRef,
   viewChild,
+  signal,
 } from '@angular/core';
 import { ButtonLink } from '../../../shared/components/button-link/button-link';
-import { CONTACT, CONTACT_LINKS } from '../../../core/data/portfolio.data';
+import { CONTACT, CONTACT_LINKS, SITE_PROFILE } from '../../../core/data/portfolio.data';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -34,7 +35,9 @@ gsap.registerPlugin(ScrollTrigger);
                 [variant]="link.kind === 'email' ? 'primary' : 'ghost'"
               />
             }
+            <button class="btn btn--ghost" type="button" (click)="copyEmail()">Copy Email</button>
           </div>
+          <p class="contact__status" role="status">{{ copyStatus() }}</p>
         </div>
 
         <div class="contact__visual reveal">
@@ -60,7 +63,21 @@ gsap.registerPlugin(ScrollTrigger);
 export class Contact {
   protected readonly contact = CONTACT;
   protected readonly links = CONTACT_LINKS;
+  protected readonly copyStatus = signal('');
 
+  protected async copyEmail(): Promise<void> {
+    try {
+      await navigator.clipboard.writeText(SITE_PROFILE.email);
+      this.copyStatus.set('Email address copied.');
+    } catch {
+      this.copyStatus.set('Could not copy. Email: ' + SITE_PROFILE.email);
+    }
+
+    clearTimeout(this.copyStatusTimer);
+    this.copyStatusTimer = setTimeout(() => this.copyStatus.set(''), 4000);
+  }
+
+  private copyStatusTimer?: ReturnType<typeof setTimeout>;
   private readonly destroyRef = inject(DestroyRef);
   private readonly elementRef = inject(ElementRef);
   private readonly videoRef = viewChild<ElementRef<HTMLVideoElement>>('contactVideo');
@@ -119,6 +136,7 @@ export class Contact {
       }
 
       this.destroyRef.onDestroy(() => {
+        clearTimeout(this.copyStatusTimer);
         this.videoObserver?.disconnect();
         if (this.ctx) {
           this.ctx.revert();

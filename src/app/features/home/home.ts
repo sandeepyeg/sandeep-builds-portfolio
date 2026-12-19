@@ -8,7 +8,6 @@ import { Freelance } from './freelance/freelance';
 import { Blog } from './blog/blog';
 import { Capabilities } from './capabilities/capabilities';
 import { Experience } from './experience/experience';
-import { EngineeringLab } from './engineering-lab/engineering-lab';
 import { Contact } from './contact/contact';
 
 @Component({
@@ -23,7 +22,6 @@ import { Contact } from './contact/contact';
     PersonalProjects,
     Freelance,
     Blog,
-    EngineeringLab,
     Contact,
   ],
   template: `
@@ -36,7 +34,6 @@ import { Contact } from './contact/contact';
     <app-personal-projects />
     <app-freelance />
     <app-blog />
-    <app-engineering-lab />
     <app-contact />
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

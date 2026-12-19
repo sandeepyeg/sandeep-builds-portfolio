@@ -5,7 +5,7 @@ import {
   inject,
   DestroyRef,
   ElementRef,
-  HostListener,
+  Injector,
   ViewChild,
   computed,
   signal,
@@ -183,24 +183,20 @@ gsap.registerPlugin(ScrollTrigger);
       </div>
 
       @if (activeProject(); as project) {
-        <div
+        <dialog
+          #projectDialog
           class="project-modal"
-          role="dialog"
-          aria-modal="true"
           aria-labelledby="project-modal-title"
-          tabindex="-1"
-          (click)="closeProject()"
-          (keydown.escape)="closeProject()"
-          (wheel)="onProjectWheel($event)"
-          (touchstart)="onProjectTouchStart($event)"
-          (touchmove)="onProjectTouchMove($event)"
+          (cancel)="$event.preventDefault(); closeProject()"
         >
-          <div
-            class="project-modal__panel"
+          <button
+            type="button"
+            class="project-modal__backdrop"
+            aria-label="Dismiss project details"
             tabindex="-1"
-            (click)="$event.stopPropagation()"
-            (keydown.escape)="closeProject()"
-          >
+            (click)="closeProject()"
+          ></button>
+          <div class="project-modal__panel">
             <header class="project-modal__header">
               <div>
                 <p class="eyebrow project-modal__eyebrow">{{ project.highlight }}</p>
@@ -224,209 +220,82 @@ gsap.registerPlugin(ScrollTrigger);
               </button>
             </header>
 
-            <div #projectModalBody class="project-modal__body">
-              <div class="project-modal__hero">
-                <div>
-                  <p class="project-modal__summary">{{ project.description }}</p>
-                  @if (project.role) {
-                    <p class="project-modal__role">{{ project.role }}</p>
-                  }
-                </div>
-                <aside class="project-modal__snapshot" aria-label="Project snapshot">
-                  <div>
-                    <span>Stack</span>
-                    <strong>{{ project.language }}</strong>
-                  </div>
-                  <div>
-                    <span>Scope</span>
-                    <strong>{{ scopeLabel(project) }}</strong>
-                  </div>
-                  <div>
-                    <span>Focus</span>
-                    <strong>{{ project.highlight }}</strong>
-                  </div>
-                </aside>
-              </div>
-
-              @if (project.flow?.length) {
-                <section class="project-modal__section project-modal__section--feature">
-                  <div class="project-modal__section-head">
-                    <span>01</span>
-                    <h4>Conceptual Flow</h4>
-                  </div>
-                  <div class="project-flow" aria-label="Conceptual project flow">
-                    <svg
-                      viewBox="0 0 760 240"
-                      class="project-flow__svg"
-                      preserveAspectRatio="xMidYMid meet"
-                      role="img"
-                    >
-                      <defs>
-                        <linearGradient id="projectFlowFill" x1="0%" y1="0%" x2="100%" y2="100%">
-                          <stop offset="0%" stop-color="currentColor" stop-opacity="0.16" />
-                          <stop offset="100%" stop-color="currentColor" stop-opacity="0.03" />
-                        </linearGradient>
-                      </defs>
-                      <g fill="none" stroke="currentColor" stroke-width="1.7">
-                        @for (node of project.flow; track node; let i = $index) {
-                          <rect
-                            [attr.x]="28 + i * 120"
-                            [attr.y]="i % 2 === 0 ? 62 : 126"
-                            width="96"
-                            height="58"
-                            rx="10"
-                            class="project-flow__node"
-                          />
-                        }
-                      </g>
-                      <g
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.5"
-                        stroke-dasharray="5 5"
-                      >
-                        @for (node of project.flow; track node; let i = $index) {
-                          @if (!$last) {
-                            <path [attr.d]="flowPath(i)" class="project-flow__path" />
-                          }
-                        }
-                      </g>
-                      <g font-family="Inter, sans-serif" font-size="11" font-weight="700">
-                        @for (node of project.flow; track node; let i = $index) {
-                          <text
-                            [attr.x]="76 + i * 120"
-                            [attr.y]="i % 2 === 0 ? 88 : 152"
-                            text-anchor="middle"
-                            class="project-flow__label"
-                          >
-                            @for (word of splitNode(node); track word; let line = $index) {
-                              <tspan [attr.x]="76 + i * 120" [attr.dy]="line === 0 ? 0 : 13">
-                                {{ word }}
-                              </tspan>
-                            }
-                          </text>
-                        }
-                      </g>
-                    </svg>
-                  </div>
-                  <p class="project-modal__note">
-                    Conceptual diagram only. Private implementation details are intentionally
-                    omitted where applicable.
-                  </p>
-                </section>
+            <div
+              class="project-modal__body"
+              role="region"
+              aria-label="Project case study"
+              tabindex="0"
+              data-lenis-prevent
+            >
+              <p class="project-modal__summary">{{ project.description }}</p>
+              @if (project.role) {
+                <p class="project-modal__role">{{ project.role }}</p>
               }
 
-              @if (project.visualStats?.length) {
-                <section class="project-modal__section project-modal__section--stats">
-                  <div class="project-modal__section-head">
-                    <span>02</span>
-                    <h4>Project Signals</h4>
-                  </div>
-                  <div class="project-modal__stats" aria-label="Project data highlights">
-                    @for (stat of project.visualStats; track stat.label; let i = $index) {
-                      <article [class]="'project-stat project-stat--' + (stat.tone ?? 'green')">
-                        <span>{{ stat.label }}</span>
-                        <strong>{{ stat.value }}</strong>
-                        <p>{{ stat.detail }}</p>
-                        <div class="project-stat__bar" aria-hidden="true">
-                          <i [style.width.%]="statWidth(i)"></i>
-                        </div>
-                      </article>
-                    }
-                  </div>
-                </section>
-              }
-
-              @if (project.architecture?.length) {
-                <section class="project-modal__section">
-                  <div class="project-modal__section-head">
-                    <span>03</span>
-                    <h4>Architecture Notes</h4>
-                  </div>
-                  <div class="project-modal__architecture">
-                    @for (item of project.architecture; track item; let i = $index) {
-                      <article>
-                        <span>{{ i + 1 }}</span>
-                        <p>{{ item }}</p>
-                      </article>
-                    }
-                  </div>
-                </section>
-              }
-
-              <section class="project-modal__section project-modal__section--story">
-                <div class="project-modal__section-head">
-                  <span>04</span>
-                  <h4>Project Story</h4>
-                </div>
+              <section class="project-modal__section">
+                <h4>Project overview</h4>
                 <div class="project-modal__content">
-                  @for (detail of project.details ?? [project.description]; track detail) {
+                  @for (detail of project.details ?? []; track detail) {
                     <p>{{ detail }}</p>
                   }
                 </div>
               </section>
 
-              @if (project.keyPoints?.length) {
+              @if (project.architecture?.length) {
                 <section class="project-modal__section">
-                  <div class="project-modal__section-head">
-                    <span>05</span>
-                    <h4>What It Demonstrates</h4>
+                  <h4>System architecture</h4>
+                  <div class="project-modal__content">
+                    @for (item of project.architecture; track item) {
+                      <p>{{ item }}</p>
+                    }
                   </div>
-                  <ul role="list" class="project-modal__points">
-                    @for (point of project.keyPoints; track point) {
-                      <li>{{ point }}</li>
+                </section>
+              }
+
+              @if (project.flow?.length) {
+                <section class="project-modal__section">
+                  <h4>How it works</h4>
+                  <ol class="project-flow" role="list" aria-label="Workflow steps">
+                    @for (node of project.flow; track node) {
+                      <li>{{ node }}</li>
+                    }
+                  </ol>
+                </section>
+              }
+
+              @if (project.visualStats?.length) {
+                <section class="project-modal__section">
+                  <h4>Data coverage</h4>
+                  <div class="project-modal__stats">
+                    @for (stat of project.visualStats; track stat.label) {
+                      <article [class]="'project-stat project-stat--' + (stat.tone ?? 'green')">
+                        <span>{{ stat.label }}</span>
+                        <strong>{{ stat.value }}</strong>
+                        <p>{{ stat.detail }}</p>
+                      </article>
+                    }
+                  </div>
+                </section>
+              }
+
+              @if (project.nextSteps?.length) {
+                <section class="project-modal__section">
+                  <h4>Future work</h4>
+                  <ul class="project-modal__next">
+                    @for (item of project.nextSteps; track item) {
+                      <li>{{ item }}</li>
                     }
                   </ul>
                 </section>
               }
 
-              <section class="project-modal__split">
-                @if (project.demoValue?.length) {
-                  <div class="project-modal__section">
-                    <div class="project-modal__section-head">
-                      <span>06</span>
-                      <h4>Portfolio Value</h4>
-                    </div>
-                    <ul role="list" class="project-modal__points project-modal__points--single">
-                      @for (item of project.demoValue; track item) {
-                        <li>{{ item }}</li>
-                      }
-                    </ul>
-                  </div>
-                }
-
-                @if (project.nextSteps?.length) {
-                  <div class="project-modal__section">
-                    <div class="project-modal__section-head">
-                      <span>07</span>
-                      <h4>Next Improvements</h4>
-                    </div>
-                    <ul role="list" class="project-modal__points project-modal__points--single">
-                      @for (item of project.nextSteps; track item) {
-                        <li>{{ item }}</li>
-                      }
-                    </ul>
-                  </div>
-                }
-              </section>
-
-              <section class="project-modal__section project-modal__section--tech">
-                <div class="project-modal__section-head">
-                  <span>08</span>
-                  <h4>Technology</h4>
-                </div>
-                <div class="project-modal__tech-layout">
-                  <ul role="list" class="project-modal__tags">
-                    @for (tech of project.technologies; track tech) {
-                      <li>{{ tech }}</li>
-                    }
-                  </ul>
-                  <p>
-                    The stack is presented as a signal of the project's engineering direction:
-                    backend contracts, frontend workflows, persistence, integrations, deployment, or
-                    AI capabilities depending on the project.
-                  </p>
-                </div>
+              <section class="project-modal__section">
+                <h4>Technology</h4>
+                <ul role="list" class="project-modal__tags">
+                  @for (tech of project.technologies; track tech) {
+                    <li>{{ tech }}</li>
+                  }
+                </ul>
               </section>
             </div>
 
@@ -454,13 +323,11 @@ gsap.registerPlugin(ScrollTrigger);
                     </a>
                   }
                 </div>
-              } @else {
-                <p class="project-modal__footer-note">Private or sanitized project</p>
               }
               <button type="button" class="btn btn--primary" (click)="closeProject()">Done</button>
             </footer>
           </div>
-        </div>
+        </dialog>
       }
     </section>
   `,
@@ -480,10 +347,10 @@ export class PersonalProjects {
   private readonly destroyRef = inject(DestroyRef);
   private readonly elementRef = inject(ElementRef);
   private readonly scrollService = inject(ScrollService);
-  private touchStartY = 0;
+  private readonly injector = inject(Injector);
   private ctx?: ReturnType<typeof gsap.context>;
 
-  @ViewChild('projectModalBody') private projectModalBody?: ElementRef<HTMLElement>;
+  @ViewChild('projectDialog') private projectDialog?: ElementRef<HTMLDialogElement>;
 
   protected getLangKey(lang: string): string {
     const map: Record<string, string> = {
@@ -496,66 +363,20 @@ export class PersonalProjects {
     return map[lang] ?? 'default';
   }
 
-  protected scopeLabel(project: PersonalProject): string {
-    if (project.isPrivate) return 'Private';
-    if (project.liveUrl && project.githubUrl) return 'Public demo + source';
-    if (project.liveUrl) return 'Public demo';
-    if (project.githubUrl) return 'Open source';
-    return 'Portfolio project';
-  }
-
   protected openProject(project: PersonalProject): void {
     this.activeSlug.set(project.slug);
     this.scrollService.stop();
     this.lockPageScroll();
+    afterNextRender(() => this.projectDialog?.nativeElement.showModal(), {
+      injector: this.injector,
+    });
   }
 
   protected closeProject(): void {
+    this.projectDialog?.nativeElement.close();
     this.activeSlug.set(null);
     this.scrollService.start();
     this.unlockPageScroll();
-  }
-
-  protected onProjectWheel(event: WheelEvent): void {
-    this.scrollModalBody(event.deltaY);
-    event.preventDefault();
-    event.stopPropagation();
-  }
-
-  protected onProjectTouchStart(event: TouchEvent): void {
-    this.touchStartY = event.touches[0]?.clientY ?? 0;
-  }
-
-  protected onProjectTouchMove(event: TouchEvent): void {
-    const currentY = event.touches[0]?.clientY ?? this.touchStartY;
-    this.scrollModalBody(this.touchStartY - currentY);
-    this.touchStartY = currentY;
-    event.preventDefault();
-    event.stopPropagation();
-  }
-
-  protected splitNode(node: string): readonly string[] {
-    if (node.length <= 12) return [node];
-
-    const words = node.split(' ');
-    if (words.length === 1) return [node];
-
-    const midpoint = Math.ceil(words.length / 2);
-    return [words.slice(0, midpoint).join(' '), words.slice(midpoint).join(' ')];
-  }
-
-  protected flowPath(index: number): string {
-    const startX = 124 + index * 120;
-    const endX = 148 + index * 120;
-    const startY = index % 2 === 0 ? 91 : 155;
-    const endY = (index + 1) % 2 === 0 ? 91 : 155;
-    const midX = startX + 12;
-
-    return `M${startX} ${startY} C${midX} ${startY}, ${midX} ${endY}, ${endX} ${endY}`;
-  }
-
-  protected statWidth(index: number): number {
-    return [92, 84, 76, 68][index % 4];
   }
 
   protected getProjectLinks(project: PersonalProject): readonly { label: string; url: string }[] {
@@ -572,13 +393,6 @@ export class PersonalProjects {
     }
 
     return links;
-  }
-
-  @HostListener('document:keydown.escape')
-  protected onEscape(): void {
-    if (this.activeProject()) {
-      this.closeProject();
-    }
   }
 
   constructor() {
@@ -617,13 +431,6 @@ export class PersonalProjects {
       this.unlockPageScroll();
       this.scrollService.start();
     });
-  }
-
-  private scrollModalBody(deltaY: number): void {
-    const body = this.projectModalBody?.nativeElement;
-    if (!body) return;
-
-    body.scrollTop += deltaY;
   }
 
   private lockPageScroll(): void {
