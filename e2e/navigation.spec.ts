@@ -42,8 +42,27 @@ test('back to top button scrolls to top', async ({ page }) => {
   await page.waitForTimeout(200);
 
   await page.locator('.site-footer__top').click();
-  await page.waitForTimeout(500);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(100);
+});
 
-  const scrollY = await page.evaluate(() => window.scrollY);
-  expect(scrollY).toBeLessThan(100);
+test('open mobile navigation is opaque and links are reachable', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.goto('/');
+
+  const toggle = page.getByRole('button', { name: 'Toggle navigation menu' });
+  await toggle.click();
+  const menu = page.locator('#mobile-menu');
+  const work = menu.getByRole('link', { name: 'Work', exact: true });
+  await expect(menu).toHaveCSS('background-color', 'rgb(11, 13, 16)');
+  await expect(menu).toHaveCSS('opacity', '1');
+  expect(
+    await menu.evaluate((element) => element.clientHeight / window.innerHeight),
+  ).toBeGreaterThan(0.75);
+  await expect(work).toHaveCSS('color', 'rgb(243, 240, 232)');
+  await expect(work).toBeInViewport();
+  await menu.getByRole('link', { name: 'Download Resume' }).scrollIntoViewIfNeeded();
+  await expect(menu.getByRole('link', { name: 'Download Resume' })).toBeInViewport();
+  await work.click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.locator('#work')).toBeInViewport();
 });
