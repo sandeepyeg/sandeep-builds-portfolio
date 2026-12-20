@@ -14,6 +14,7 @@ import { Router, NavigationEnd, RouterLink } from '@angular/router';
 import { filter } from 'rxjs';
 import { NAV_ITEMS, SITE_PROFILE, HAS_RESUME_PDF } from '../../core/data/portfolio.data';
 import { AnimationService } from '../../core/services/animation.service';
+import { ScrollService } from '../../core/services/scroll.service';
 
 @Component({
   selector: 'app-site-header',
@@ -27,6 +28,7 @@ export class SiteHeader {
   private readonly platformId = inject(PLATFORM_ID);
   private readonly animationService = inject(AnimationService);
   private readonly router = inject(Router);
+  private readonly scrollService = inject(ScrollService);
 
   protected readonly profile = SITE_PROFILE;
   protected readonly navItems = NAV_ITEMS;
@@ -60,10 +62,15 @@ export class SiteHeader {
     }
 
     this.destroyRef.onDestroy(() => {
-      if (isPlatformBrowser(this.platformId)) {
-        this.unlockScroll();
-      }
+      this.closeMenu();
     });
+  }
+
+  @HostListener('window:resize')
+  onResize(): void {
+    if (this.menuOpen() && !window.matchMedia('(max-width: 860px)').matches) {
+      this.closeMenu();
+    }
   }
 
   @HostListener('window:scroll')
@@ -133,11 +140,13 @@ export class SiteHeader {
 
   private lockScroll(): void {
     if (!isPlatformBrowser(this.platformId)) return;
-    document.body.style.overflow = 'hidden';
+    this.scrollService.stop();
+    document.documentElement.classList.add('mobile-navigation-open');
   }
 
   private unlockScroll(): void {
     if (!isPlatformBrowser(this.platformId)) return;
-    document.body.style.overflow = '';
+    document.documentElement.classList.remove('mobile-navigation-open');
+    this.scrollService.start();
   }
 }

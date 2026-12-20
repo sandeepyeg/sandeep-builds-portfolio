@@ -442,6 +442,7 @@
     color: #f3f0e8 !important;
     padding: var(--space-md) var(--gutter) var(--space-2xl);
     overflow-y: auto;
+    overscroll-behavior-y: contain;
     -webkit-overflow-scrolling: touch;
     visibility: hidden;
     pointer-events: none;

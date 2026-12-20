@@ -66,3 +66,31 @@ test('open mobile navigation is opaque and links are reachable', async ({ page }
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
   await expect(page.locator('#work')).toBeInViewport();
 });
+
+test('mobile menu scrolling stays inside the menu and restores page scrolling', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.goto('/');
+  await page.evaluate(() => window.scrollTo(0, 300));
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(300);
+
+  const toggle = page.getByRole('button', { name: 'Toggle navigation menu' });
+  await toggle.click();
+  const menu = page.locator('#mobile-menu');
+  const bounds = (await menu.boundingBox())!;
+  await page.mouse.move(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
+  await page.mouse.wheel(0, 1600);
+  await expect
+    .poll(() =>
+      menu.evaluate((element) => element.scrollHeight - element.clientHeight - element.scrollTop),
+    )
+    .toBeLessThan(2);
+  await page.mouse.wheel(0, 900);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(300);
+
+  await toggle.click();
+  await expect(page.locator('html')).not.toHaveClass(/mobile-navigation-open/);
+  await page.mouse.wheel(0, 500);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(300);
+});

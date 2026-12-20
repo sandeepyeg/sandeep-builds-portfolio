@@ -11,3 +11,8 @@ html.modal-open,
 body.modal-open {
   overflow: hidden;
 }
+
+html.mobile-navigation-open {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
