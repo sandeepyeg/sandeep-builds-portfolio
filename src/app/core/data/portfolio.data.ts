@@ -454,13 +454,14 @@ const PERSONAL_PROJECTS_SOURCE: readonly PersonalProject[] = [
     technologies: ['TypeScript', 'Next.js', 'PostgreSQL', 'MCP', 'Docker', 'Telegram', 'Gemini'],
     language: 'TypeScript',
     githubUrl: 'https://github.com/sandeepyeg/worklog-public',
+    liveUrl: 'https://worklog.sandeepbuilds.com/showcase/',
     highlight: 'Open source · MIT · MCP work journal',
     role: 'Independent full-stack build of a self-hosted work journal and MCP server, with protocol tests against disposable PostgreSQL databases.',
     details: [
       'Worklog is a self-hosted, single-user work journal built with TypeScript, Next.js and PostgreSQL. Entries can be captured from the web app, Telegram or an MCP client, then searched, edited and exported as Markdown; optional Gemini drafting keeps AI output separate from the original notes.',
       'The MCP server exposes 35 typed tools for full-access connections, while add-only credentials expose only the capture tool (add_entry). Capture uses stable request IDs so retries return the original receipt without duplicating entries, conflicting payloads are rejected and later user edits are preserved.',
       'Connections are scoped per device. Tokens contain 256 random bits, only their SHA-256 hashes are stored, the owner allowlist is checked on each request, and revocation blocks existing clients immediately. Per-token quotas and request limits bound usage.',
-      'Verification uses the official MCP stdio and Streamable HTTP clients against disposable PostgreSQL databases, covering discovery, persistence, scopes, safe retries, token hashing, ownership and immediate revocation. Worklog is a personal journal with no public login or shared demo.',
+      'Verification uses the official MCP stdio and Streamable HTTP clients against disposable PostgreSQL databases, covering discovery, persistence, scopes, safe retries, token hashing, ownership and immediate revocation. Worklog is a personal journal with no public login or shared journal demo; the public showcase is a separate static introduction with a browser-only sample.',
     ],
     flow: [
       'Capture note',
