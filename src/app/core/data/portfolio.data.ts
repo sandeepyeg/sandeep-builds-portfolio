@@ -327,10 +327,8 @@ const PERSONAL_PROJECTS_SOURCE: readonly PersonalProject[] = [
     highlight: 'Private pilot · Active testing',
     role: 'Pilot-stage product engineering for document intelligence, grounded retrieval and professional-review workflows.',
     details: [
-      'CaseWing is a private immigration-practice SaaS in active pilot testing with already verified workflows. Implemented capabilities include tenant-aware document intake, hybrid full-text and vector retrieval, reranking, source citations and claim-level support checks, with consent gates, local redaction, restricted model routing and professional review before matter records change.',
-      'Selected verified workflow: a browser simulation of a fictional matter on 26 November 2026 completed and reopened 25 reviewed intake answers, refreshed the document package, accepted the nine required files and returned a completeness check with no blockers or warnings. The draft ZIP matched the reviewed bytes and manifest. This was a local QA simulation with synthetic data, not a government filing, legal mandate or professional sign-off.',
-      'Selected evaluation evidence: the 112-case synthetic retrieval baseline (16 question categories, 7 cases each, collected 22 August 2026) completed for the configured retrieval profile. It records retrieval execution completeness and returned sources; relevance is measured separately against labelled gold sets using Hit@k, MRR and nDCG. Fixture counts and successful execution are not treated as proof of answer accuracy.',
-      'Automated evaluations and technical simulations are distinct from professional legal review. No pilot record, client data or private infrastructure detail is shown in this public summary.',
+      'CaseWing is a private immigration-practice SaaS in active pilot testing. Implemented capabilities include tenant-aware document intake, hybrid full-text and vector retrieval with reranking, source citations and claim-level support checks, plus consent gates, local redaction and professional review before matter records change.',
+      'Verified work includes browser simulations of fictional matters covering reviewed intake answers, document packages, file acceptance and completeness checks, alongside automated retrieval evaluation and release integration tests. These are synthetic technical checks, not a government filing or real-client outcome, and are separate from professional legal review.',
     ],
     flow: [
       'Document intake',
@@ -341,9 +339,9 @@ const PERSONAL_PROJECTS_SOURCE: readonly PersonalProject[] = [
       'Human review',
     ],
     architecture: [
-      'Ingestion keeps original documents separate from derived text, chunks and embeddings. Derived records carry tenant, matter, document and source-location identifiers so access checks and citations trace back to the original file.',
-      'The retrieval service applies tenant and matter permissions before retrieving context. The answer contract includes citation IDs and an insufficient-evidence outcome, and a validator checks that cited IDs came from the authorized retrieval set.',
-      'Workflow actions are modelled as proposals with typed arguments, and a reviewer can correct or reject a proposal before a matter record changes. QA uses synthetic matters and evidence dated to the tested revision; relevance is evaluated with labelled gold sets rather than inferred from fixture counts.',
+      'Ingestion keeps original documents separate from derived text, chunks and embeddings, with identifiers linking each derived record back to its source file for access checks and citations.',
+      'Retrieval applies tenant and matter permissions before searching, returns cited passages with an insufficient-evidence outcome when support is missing, and validates that cited IDs came from the authorized retrieval set.',
+      'Workflow actions are proposals with typed arguments: a reviewer can correct or reject them before a matter record changes. Synthetic matters and automated evaluation support the active pilot, while professional review remains a separate human step.',
     ],
   },
   {
