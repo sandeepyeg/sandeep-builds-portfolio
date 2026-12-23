@@ -89,6 +89,7 @@ describe('Portfolio Data', () => {
       const worklog = PERSONAL_PROJECTS.find((project) => project.slug === 'worklog');
       expect(worklog?.title).toBe('Worklog');
       expect(worklog?.githubUrl).toBe('https://github.com/sandeepyeg/worklog-public');
+      expect(worklog?.liveUrl).toBe('https://worklog.sandeepbuilds.com/showcase/');
       expect(worklog?.highlight).toContain('MIT');
       expect(worklog?.description).toMatch(/35-tool MCP server/);
       expect(worklog?.technologies).toEqual(

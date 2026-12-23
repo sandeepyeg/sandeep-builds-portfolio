@@ -122,6 +122,9 @@ test('Worklog replaces Project Jupiter and opens a dialog with its source link',
     'href',
     'https://github.com/sandeepyeg/worklog-public',
   );
+  await expect(
+    worklog.locator('.pp-card__actions').getByRole('link', { name: 'Open Worklog demo' }),
+  ).toHaveAttribute('href', 'https://worklog.sandeepbuilds.com/showcase/');
 
   await worklog.getByRole('button', { name: 'View Details' }).click();
   const dialog = page.getByRole('dialog', { name: 'Worklog', exact: true });
@@ -129,6 +132,10 @@ test('Worklog replaces Project Jupiter and opens a dialog with its source link',
   await expect(dialog.getByRole('link', { name: 'Source Code' })).toHaveAttribute(
     'href',
     'https://github.com/sandeepyeg/worklog-public',
+  );
+  await expect(dialog.getByRole('link', { name: 'Demo' }).first()).toHaveAttribute(
+    'href',
+    'https://worklog.sandeepbuilds.com/showcase/',
   );
   await page.keyboard.press('Escape');
   await expect(dialog).toHaveCount(0);
