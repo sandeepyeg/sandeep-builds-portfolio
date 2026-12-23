@@ -8,7 +8,7 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
   reporter: 'html',
   use: {
-    baseURL: 'http://localhost:8080',
+    baseURL: 'http://127.0.0.1:4173',
     trace: 'on-first-retry',
   },
   projects: [
@@ -23,8 +23,8 @@ export default defineConfig({
   ],
   webServer: {
     command:
-      'npm run build:production && npx http-server dist/sandeep-builds/browser -p 8080 --silent',
-    port: 8080,
-    reuseExistingServer: !process.env.CI,
+      'npm run build:production && npx --yes http-server dist/sandeep-builds/browser -p 4173 --silent -a 127.0.0.1',
+    port: 4173,
+    reuseExistingServer: false,
   },
 });
