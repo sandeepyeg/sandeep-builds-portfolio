@@ -56,6 +56,63 @@ describe('Portfolio Data', () => {
       expect(firstProject.liveUrl).toBe('https://yeglens.sandeepbuilds.com');
       expect(firstProject.githubUrl).toContain('github.com');
     });
+
+    it('has unique slugs and https links for every personal project', () => {
+      const slugs = PERSONAL_PROJECTS.map((project) => project.slug);
+      expect(new Set(slugs).size).toBe(slugs.length);
+
+      for (const project of PERSONAL_PROJECTS) {
+        const links = [
+          project.githubUrl,
+          project.liveUrl,
+          ...(project.sourceLinks?.map((link) => link.url) ?? []),
+        ].filter((url): url is string => Boolean(url));
+        for (const url of links) {
+          expect(url).toMatch(/^https:\/\//);
+        }
+      }
+    });
+
+    it('lists Agent Supervisor as public source with its public site and source links', () => {
+      const supervisor = PERSONAL_PROJECTS.find((project) => project.slug === 'jules-supervisor');
+      expect(supervisor?.title).toBe('Agent Supervisor');
+      expect(supervisor?.liveUrl).toBe('https://supervisor.sandeepbuilds.com');
+      expect(supervisor?.githubUrl).toContain('github.com/sandeepyeg/jules-supervisor');
+      expect(supervisor?.highlight).toMatch(/^Public source/);
+      expect(supervisor?.highlight).not.toContain('Open source');
+    });
+
+    it('replaces Project Jupiter with Worklog and links to the public source', () => {
+      expect(PERSONAL_PROJECTS.some((project) => project.slug === 'project-jupiter')).toBe(false);
+      expect(PERSONAL_PROJECTS.some((project) => project.title === 'Project Jupiter')).toBe(false);
+
+      const worklog = PERSONAL_PROJECTS.find((project) => project.slug === 'worklog');
+      expect(worklog?.title).toBe('Worklog');
+      expect(worklog?.githubUrl).toBe('https://github.com/sandeepyeg/worklog-public');
+      expect(worklog?.highlight).toContain('MIT');
+      expect(worklog?.description).toMatch(/35-tool MCP server/);
+      expect(worklog?.technologies).toEqual(
+        expect.arrayContaining(['TypeScript', 'Next.js', 'PostgreSQL']),
+      );
+    });
+
+    it('describes CaseWing as a private pilot in active testing', () => {
+      const casewing = PERSONAL_PROJECTS.find((project) => project.slug === 'casewing');
+      expect(casewing?.highlight).toBe('Private pilot · Active testing');
+      expect(casewing?.description).toMatch(/active pilot testing/i);
+      expect(casewing?.description).not.toMatch(/pre-launch/i);
+      expect(casewing?.language).not.toBe('Architecture');
+      expect(casewing?.isPrivate).toBe(true);
+      expect(casewing?.githubUrl).toBeUndefined();
+    });
+
+    it('describes CorePlatform as implemented shared SaaS foundations', () => {
+      const corePlatform = PERSONAL_PROJECTS.find((project) => project.slug === 'saas-factory');
+      expect(corePlatform?.description).toMatch(/implemented shared foundations/i);
+      expect(corePlatform?.description).not.toMatch(/architecture study/i);
+      expect(corePlatform?.highlight).not.toMatch(/Architecture design/i);
+      expect(corePlatform?.githubUrl).toBeUndefined();
+    });
   });
 
   describe('CONTACT_LINKS', () => {

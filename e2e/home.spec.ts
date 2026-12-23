@@ -103,6 +103,61 @@ test('private project cards omit source links', async ({ page }) => {
   }
 });
 
+test('Worklog replaces Project Jupiter and opens a dialog with its source link', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const cards = page.locator('#projects .pp-card');
+  await expect(cards).toHaveCount(12);
+  await expect(
+    cards.filter({ has: page.getByText('Project Jupiter', { exact: true }) }),
+  ).toHaveCount(0);
+
+  const worklog = cards.filter({
+    has: page.getByRole('heading', { name: 'Worklog', exact: true }),
+  });
+  await expect(worklog).toHaveCount(1);
+  await expect(worklog.getByRole('link', { name: 'View Worklog source code' })).toHaveAttribute(
+    'href',
+    'https://github.com/sandeepyeg/worklog-public',
+  );
+
+  await worklog.getByRole('button', { name: 'View Details' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Worklog', exact: true });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole('link', { name: 'Source Code' })).toHaveAttribute(
+    'href',
+    'https://github.com/sandeepyeg/worklog-public',
+  );
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+});
+
+test('CaseWing shows pilot status and Agent Supervisor keeps its demo link', async ({ page }) => {
+  await page.goto('/');
+  const cards = page.locator('#projects .pp-card');
+
+  const casewing = cards.filter({
+    has: page.getByRole('heading', { name: 'CaseWing', exact: true }),
+  });
+  await expect(casewing.locator('.pp-card__highlight')).toHaveText(
+    'Private pilot · Active testing',
+  );
+
+  const supervisor = cards.filter({
+    has: page.getByRole('heading', { name: 'Agent Supervisor', exact: true }),
+  });
+  await expect(supervisor.locator('.pp-card__highlight')).toContainText('Public source');
+  await expect(supervisor.locator('.pp-card__actions a', { hasText: 'Demo' })).toHaveAttribute(
+    'href',
+    'https://supervisor.sandeepbuilds.com',
+  );
+  await expect(
+    supervisor.locator('.pp-card__actions a', { hasText: 'Source Code' }),
+  ).toHaveAttribute('href', 'https://github.com/sandeepyeg/jules-supervisor');
+});
+
 test('Copy Email confirms success without shifting the page, then clears the message', async ({
   page,
   context,
